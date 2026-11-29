@@ -10,3 +10,14 @@ Sitio web estático con mapa interactivo (marcadores de precio) y tabla sincroni
 - `periodicos/`: 12 ejemplares originales en PDF del Periódico Oficial del Estado de Aguascalientes (del 31 de agosto al 23 de noviembre de 2026).
 - `remates_todos_aguascalientes.csv`: tabla completa (incluyendo valuación original y porcentaje de descuento) en formato CSV compatible con Excel.
 - `remates_aguascalientes.kml`: archivo KML con los 45 inmuebles organizados en 3 carpetas para importar en Google My Maps o Google Earth.
+
+## Guía resumida para participar (CPC Aguascalientes)
+1. **Revisión previa:** verifica el PDF del edicto, visita el inmueble por fuera y consulta en el juzgado el certificado de gravámenes, adeudos fiscales y estado de ocupación.
+2. **Depósito de garantía (Art. 485 CPC Ags):** deposita el **20% de la postura legal** a disposición del juzgado *(en juicios laborales: 10% de postura; en exhortos CDMX/federales: 10% del avalúo vía BIDE del Banco del Bienestar)*.
+3. **Escrito de postura (Art. 487 CPC Ags):** presenta generales del postor, precio ofrecido (igual o mayor a la postura legal), forma de pago, sumisión al juez y constancia original del depósito.
+4. **Audiencia de remate:** asiste puntual con identificación oficial; tras 30 min se califican posturas y se abren pujas de viva voz. Si no ganas, tu depósito se devuelve al concluir la audiencia.
+5. **Si ganas la subasta (Arts. 494–495 CPC Ags):**
+   - Consigna el **remanente del precio (80% + pujas)** dentro de los **10 días hábiles** posteriores a la aprobación judicial (si no consignas a tiempo, pierdes la venta y el depósito).
+   - Cubre/verifica adeudos fiscales y cancelación de gravámenes anteriores.
+   - El juez requiere al deudor para firmar la escritura pública ante el notario que designes en **3 días**; en caso de negativa, el juez firma en rebeldía.
+   - Tramita la entrega material y jurídica de la posesión (o lanzamiento judicial si está ocupado).

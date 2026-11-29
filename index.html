@@ -254,6 +254,105 @@
     .pop-btn.pdf { background: #0f766e; }
     .pop-btn.ext { background: #475569; }
     .footnote { font-size: 11.5px; color: var(--muted); padding: 4px 2px; line-height: 1.5; }
+
+    /* Guide Modal & Inline Card */
+    .btn-guide { background: var(--primary); color: #fff !important; border-color: var(--primary); }
+    .btn-guide:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff !important; }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .guide-card summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .guide-card summary::-webkit-details-marker { display: none; }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    @media (max-width: 780px) { .guide-grid { grid-template-columns: 1fr; } }
+    .guide-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .guide-box h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+    .guide-box ol, .guide-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--text); }
+    .guide-box li strong { color: var(--text); }
+    .warn-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      background: rgba(217, 119, 6, 0.1);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 3000; backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px;
+      max-width: 780px; width: 100%; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .modal-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 800; }
+    .modal-tabs {
+      padding: 10px 18px 0; border-bottom: 1px solid var(--border);
+      display: flex; gap: 8px; flex-wrap: wrap; background: var(--surface-alt);
+    }
+    .mtab {
+      padding: 8px 14px; border: none; background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      border-bottom: 3px solid transparent; transition: 0.15s;
+    }
+    .mtab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .modal-body { padding: 16px 18px 20px; overflow-y: auto; font-size: 13px; line-height: 1.55; }
+    .mpanel { display: none; }
+    .mpanel.active { display: block; }
+    .step-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .step-item {
+      display: flex; gap: 11px; align-items: flex-start;
+      padding: 10px 12px; border-radius: 9px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .step-num {
+      flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px;
+      background: var(--primary); color: #fff; font-weight: 800; font-size: 12px;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .calc-box {
+      margin-top: 12px; padding: 11px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg);
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .calc-box input {
+      width: 150px; padding: 5px 9px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 13px; font-weight: 700;
+    }
+    .calc-out { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; }
+    .calc-out strong { color: var(--primary); font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -263,6 +362,7 @@
       <p>Extraído del Periódico Oficial del Estado (Sept–Nov 2026 · Corte: 29 nov 2026)</p>
     </div>
     <div class="header-actions">
+      <button class="btn btn-guide" id="btnGuide">📖 Cómo participar y qué hacer al ganar</button>
       <a class="btn" href="remates_todos_aguascalientes.csv" download>⬇ CSV</a>
       <a class="btn" href="remates_aguascalientes.kml" download>⬇ KML (Google Earth / My Maps)</a>
       <button class="btn" id="btnTheme" title="Cambiar tema">🌙 Tema</button>
@@ -349,6 +449,171 @@
       <p class="footnote">
         * Notas: La <strong>Valuación Original</strong> se toma explícitamente del avalúo cuando el edicto lo indica, o se calcula exactamente a partir de la fórmula legal señalada en el edicto (2/3 del avalúo en 1ª almoneda; 2/3 con rebaja del 10% = 60% del avalúo conforme al art. 496 CPC en 2ª/3ª almoneda). En Fracc. Villalta ($415,333*) el edicto tiene errata entre cifra y letra ("trescientos treinta mil pesos"). En Fracc. El Cedazo ($1,135,542*) aplica adicionalmente el 20% por 3ª almoneda (descuento efectivo -46.7%).
       </p>
+
+      <details class="guide-card">
+        <summary>
+          <span>📖 Guía rápida: cómo participar en el remate y qué hacer si ganas (Aguascalientes)</span>
+          <span class="link-sm" onclick="event.preventDefault(); openGuide('participar');">Abrir guía completa ↗</span>
+        </summary>
+        <div class="guide-grid">
+          <div class="guide-box">
+            <h3>1. Cómo participar en la subasta</h3>
+            <ol>
+              <li><strong>Revisión previa:</strong> abre el PDF del edicto, visita el inmueble por fuera y revisa el expediente en el juzgado (certificado de gravámenes, acreedores diversos, ocupación y adeudos de predial/agua).</li>
+              <li><strong>Depósito de garantía (Art. 485 CPC Ags):</strong> deposita el <strong>20% de la postura legal</strong> a disposición del juzgado (confirma cuenta/institución vigente en la Secretaría del Juzgado; en remates laborales es 10% de postura y en exhortos CDMX/federales 10% del avalúo vía BIDE del Banco del Bienestar).</li>
+              <li><strong>Escrito de postura (Art. 487):</strong> presenta tus generales, precio ofrecido (igual o mayor a la postura legal), forma de pago, sumisión al juez y el comprobante original del depósito.</li>
+              <li><strong>Audiencia y pujas:</strong> acude puntual con identificación oficial. Tras 30 min de espera se califican posturas y se abren pujas de viva voz. Si no ganas, se te devuelve tu depósito al concluir la diligencia.</li>
+            </ol>
+          </div>
+          <div class="guide-box">
+            <h3>2. Qué hacer cuando ganas la subasta</h3>
+            <ol>
+              <li><strong>Auto aprobatorio:</strong> el juez dicta el acuerdo que aprueba el remate y declara fincada la venta a tu favor.</li>
+              <li><strong>Pagar el saldo en 10 días (Art. 494):</strong> consigna el <strong>80% restante</strong> del precio dentro de los <strong>10 días hábiles</strong> siguientes a la prevención judicial. <em>Si no pagas a tiempo, pierdes la venta y el depósito de garantía.</em></li>
+              <li><strong>Adeudos y gravámenes:</strong> verifica la cancelación de gravámenes anteriores y cubre/retiene los adeudos fiscales (predial) o créditos preferentes indicados en el edicto.</li>
+              <li><strong>Escrituración (Art. 495):</strong> el juez da <strong>3 días</strong> al deudor para firmar la escritura ante el notario que designes; si no comparece, el juez firma en rebeldía. Cubres ISABI, notaría e inscripción en RPP.</li>
+              <li><strong>Posesión material:</strong> tramita la entrega material ante el juzgado; si el inmueble está ocupado, se ordena requerimiento voluntario y, en su caso, lanzamiento judicial.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Full Guide Modal -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="guideTitle">📖 Guía para participar en remates judiciales (Aguascalientes)</h2>
+        <button class="btn" id="btnCloseGuide">✕ Cerrar</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="mtab active" data-panel="participar">1. Cómo participar (antes y durante)</button>
+        <button class="mtab" data-panel="ganar">2. Qué hacer cuando ganas la subasta</button>
+        <button class="mtab" data-panel="tips">3. Diferencias por juzgado y riesgos</button>
+      </div>
+      <div class="modal-body">
+        <!-- Panel 1 -->
+        <div class="mpanel active" id="panel-participar">
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Verifica el edicto y haz investigación previa (Due Diligence)</strong><br />
+                Abre el PDF original desde la tabla para confirmar juzgado, expediente, fecha/hora exacta, medidas y colindancias. Visita el inmueble por fuera (no se puede entrar antes de adquirirlo), verifica si está habitado y revisa en el juzgado o con un abogado el <strong>certificado de libertad/existencia de gravámenes</strong>, adeudos de predial, agua (MIAA) y cuotas condominales.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Realiza el depósito de garantía (Art. 485 CPC Aguascalientes)</strong><br />
+                En juicios civiles/hipotecarios locales de Aguascalientes debes depositar previamente el <strong>20% efectivo de la postura legal</strong> a disposición del juzgado (Secretaría de Finanzas / Fondo para la Administración de Justicia; confirma en la Secretaría del Juzgado la referencia o formato de depósito vigente con 2–3 días de anticipación).
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Prepara y presenta tu escrito de postura legal (Art. 487 CPC Ags)</strong><br />
+                El escrito firmado dirigido al Juez debe incluir obligatoriamente: <strong>(I)</strong> tus datos generales completos (nombre, edad, estado civil, ocupación, domicilio y copia de INE/identificación); <strong>(II)</strong> el precio que ofreces (igual o superior a la postura legal) y que se cubrirá de contado; <strong>(III)</strong> tasa de interés solo si se quedara saldo reconocido; <strong>(IV)</strong> sumisión expresa al juez para hacer cumplir el contrato; y <strong>(V)</strong> el comprobante original del depósito del 20%.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <div>
+                <strong>Asiste puntual a la audiencia de remate y puja de viva voz</strong><br />
+                Preséntate en el local del juzgado el día y hora señalados con tu identificación oficial original y tu escrito/depósito (o acuse si lo ingresaste antes). El juez pasa lista (con media hora de espera), califica las posturas legales y abre rondas de <strong>pujas abiertas</strong> para mejorar la oferta más alta hasta fincar el remate en el mejor postor.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <div>
+                <strong>Si no ganas, recuperas tu depósito de inmediato (Art. 485)</strong><br />
+                Al terminar la audiencia se devuelven las constancias de depósito a los postores no ganadores acto continuo al remate. Solo el depósito del ganador se retiene como garantía y abono a cuenta del precio.
+              </div>
+            </li>
+          </ol>
+
+          <div class="calc-box">
+            <div>
+              <strong>Calculadora rápida de garantía (CPC Ags — 20%):</strong>
+              <div class="subtext" id="calcHint">Ingresa una postura legal (o selecciona un inmueble en el mapa/tabla)</div>
+            </div>
+            <input type="number" id="calcInput" step="1000" min="0" value="1163400" />
+            <div class="calc-out">
+              <span>Depósito 20%: <strong id="calcDep">$232,680</strong></span>
+              <span>Saldo 80% al ganar: <strong id="calcBal">$930,720</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="mpanel" id="panel-ganar">
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Espera el auto aprobatorio del remate</strong><br />
+                Tras fincarse el remate a tu favor en la audiencia, el Juez dicta un <strong>auto aprobatorio del remate</strong> (revisando que las publicaciones de edictos y notificaciones hayan sido legales). Una vez aprobado y firme, queda formalizada la adjudicación judicial.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Consigna el remanente del precio dentro de 10 días hábiles (Art. 494 CPC Ags)</strong><br />
+                Al aprobarse el remate, el Juez te previene para exhibir el <strong>saldo restante del precio ofrecido</strong> (80% restante + cualquier puja adicional que hayas ofertado) en un plazo de <strong>10 días hábiles</strong> para bienes inmuebles (5 días para muebles).<br />
+                <span style="color:#d97706;font-weight:700;">⚠️ Muy importante:</span> Si no consignas el saldo dentro del plazo, el remate queda sin efecto por tu culpa y <strong>pierdes el depósito de garantía</strong>.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Pago de adeudos fiscales y cancelación de gravámenes (Art. 502)</strong><br />
+                El juzgado ordena cancelar los gravámenes anteriores para que el bien pase libre de cargas (respetando prelación si existen <em>acreedores diversos</em> como INFONAVIT). Respecto a los <strong>adeudos fiscales/prediales</strong> mencionados en el edicto, verifica si el juzgado los retiene del precio o si debes liquidarlos ante la Secretaría de Finanzas municipal para poder escriturar.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <div>
+                <strong>Escrituración ante Notario Público — firma en rebeldía (Art. 495 CPC Ags)</strong><br />
+                Una vez consignado el precio total, el Juez requiere al deudor (ejecutado) para que en un plazo de <strong>3 días</strong> otorgue y firme la escritura de compraventa ante el <strong>Notario Público</strong> que tú designes. Si el deudor no acude o se niega, <strong>el Juez firma la escritura en su rebeldía</strong>. Como comprador cubres honorarios notariales, impuesto de traslado de dominio (ISABI), certificados y derechos de inscripción en el Registro Público de la Propiedad.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">5</span>
+              <div>
+                <strong>Solicitud de posesión material y desalojo judicial (si aplica)</strong><br />
+                Con la adjudicación/escritura, solicitas al Juez la <strong>entrega material y jurídica del inmueble</strong>. Si está desocupado, el actuario realiza la diligencia de entrega con cerrajero. Si está habitado por el deudor o terceros, el Juez fija un plazo de desocupación voluntaria y, de no cumplirse, ordena el <strong>lanzamiento judicial</strong> con auxilio de la fuerza pública.
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Panel 3 -->
+        <div class="mpanel" id="panel-tips">
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">⚖️</span>
+              <div>
+                <strong>Diferencias según la materia del juicio</strong><br />
+                • <strong>Civil / Hipotecario local (Aguascalientes):</strong> garantía del <strong>20% de la postura legal</strong> (Art. 485 CPC Ags); saldo en <strong>10 días</strong> (Art. 494).<br />
+                • <strong>Laboral (Juntas Locales de Conciliación y Arbitraje, LFT arts. 967–975):</strong> garantía del <strong>10% de la postura legal</strong> en efectivo o billete de depósito; rebajas del 20% por almoneda.<br />
+                • <strong>Mercantil / Federal / Exhortos de CDMX:</strong> usualmente <strong>10% del valor del avalúo</strong> mediante <strong>Billete de Depósito (BIDE) del Banco del Bienestar</strong> a disposición del juzgado exhortante (revisa siempre el PDF del edicto).<br />
+                • <strong>Agrario (Tribunal Unitario Agrario):</strong> las parcelas ejidales pueden tener restricciones de calidad agraria/avecindado conforme a la Ley Agraria.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">💡</span>
+              <div>
+                <strong>Costos adicionales a presupuestar</strong><br />
+                Además del precio de adjudicación, contempla entre un <strong>6% y 12% adicional</strong> para: escrituración (notaría + ISABI + RPP), adeudos de predial/agua/mantenimiento no cubiertos por retención, honorarios de abogado para seguimiento de escrituración y toma de posesión, y posibles reparaciones del inmueble.
+              </div>
+            </li>
+          </ol>
+          <div class="warn-box">
+            <strong>Aviso informativo:</strong> Esta guía es de carácter orientativo con base en el Código de Procedimientos Civiles del Estado de Aguascalientes y la Ley Federal del Trabajo. Antes de depositar dinero o presentar postura, confirma siempre las condiciones vigentes del expediente directamente en el juzgado correspondiente y asesórate con un abogado especializado en remates judiciales.
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -593,8 +858,56 @@
     // Clear selection on background click or Escape
     map.on('click', () => selectItem(null, 'clear'));
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') selectItem(null, 'clear');
+      if (e.key === 'Escape') {
+        if (guideModal.classList.contains('open')) closeGuide();
+        else selectItem(null, 'clear');
+      }
     });
+
+    // Guide modal + quick 20% deposit calculator synced with selected property
+    const guideModal = document.getElementById('guideModal');
+    const calcInput = document.getElementById('calcInput');
+    const calcDep = document.getElementById('calcDep');
+    const calcBal = document.getElementById('calcBal');
+    const calcHint = document.getElementById('calcHint');
+
+    function updateCalc() {
+      const val = Math.max(0, Number(calcInput.value) || 0);
+      const dep = Math.round(val * 0.20);
+      const bal = Math.round(val - dep);
+      calcDep.textContent = '$' + dep.toLocaleString('es-MX');
+      calcBal.textContent = '$' + bal.toLocaleString('es-MX');
+    }
+    calcInput.addEventListener('input', updateCalc);
+
+    function switchGuideTab(panelName) {
+      document.querySelectorAll('.mtab').forEach(t => t.classList.toggle('active', t.dataset.panel === panelName));
+      document.querySelectorAll('.mpanel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + panelName));
+    }
+    function openGuide(panelName = 'participar') {
+      if (state.selectedId) {
+        const sel = DATA.find(x => x.id === state.selectedId);
+        if (sel) {
+          calcInput.value = Math.round(sel.precio);
+          calcHint.textContent = `Calculado sobre inmueble seleccionado: ${sel.dir.slice(0, 58)}…`;
+        }
+      } else {
+        calcHint.textContent = 'Ingresa una postura legal (o selecciona un inmueble en el mapa/tabla)';
+      }
+      updateCalc();
+      switchGuideTab(panelName);
+      guideModal.classList.add('open');
+    }
+    function closeGuide() { guideModal.classList.remove('open'); }
+    window.openGuide = openGuide;
+
+    document.getElementById('btnGuide').addEventListener('click', () => openGuide('participar'));
+    document.getElementById('btnCloseGuide').addEventListener('click', closeGuide);
+    guideModal.addEventListener('click', e => { if (e.target === guideModal) closeGuide(); });
+    document.querySelectorAll('.mtab').forEach(btn => {
+      btn.addEventListener('click', () => switchGuideTab(btn.dataset.panel));
+    });
+    updateCalc();
 
     // Event bindings
     document.querySelectorAll('#secTabs .tab').forEach(btn => {
