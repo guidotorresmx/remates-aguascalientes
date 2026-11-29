@@ -24,7 +24,11 @@ window.REMATES_DATA = [
     "first_pag": "10",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10957.pdf#page=10",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1605000.0,
+    "avaluo_str": "$1,605,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 2,
@@ -49,7 +53,11 @@ window.REMATES_DATA = [
     "first_pag": "11",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=11",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1624140.0,
+    "avaluo_str": "$1,624,140",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 3,
@@ -74,7 +82,11 @@ window.REMATES_DATA = [
     "first_pag": "9",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10968.pdf#page=9",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1899999.99,
+    "avaluo_str": "$1,900,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 4,
@@ -99,7 +111,11 @@ window.REMATES_DATA = [
     "first_pag": "7",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10968.pdf#page=7",
     "poe_prev": "POE_2026-09-28_Num39_Sec2_ID10929.pdf",
-    "poe_prev_pag": "5-6"
+    "poe_prev_pag": "5-6",
+    "avaluo": 1939000.02,
+    "avaluo_str": "$1,939,000",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 5,
@@ -124,7 +140,11 @@ window.REMATES_DATA = [
     "first_pag": "5",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=5",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1354797.99,
+    "avaluo_str": "$1,354,798",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 6,
@@ -149,7 +169,11 @@ window.REMATES_DATA = [
     "first_pag": "11",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=11",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 2206388.17,
+    "avaluo_str": "$2,206,388",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 7,
@@ -174,7 +198,11 @@ window.REMATES_DATA = [
     "first_pag": "55",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=55",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1152844.99,
+    "avaluo_str": "$1,152,845",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 8,
@@ -199,7 +227,11 @@ window.REMATES_DATA = [
     "first_pag": "10",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10948.pdf#page=10",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 554693.09,
+    "avaluo_str": "$554,693",
+    "avaluo_nota": "Explícito (100% avalúo)",
+    "descuento_pct": 0.0
   },
   {
     "id": 9,
@@ -224,7 +256,11 @@ window.REMATES_DATA = [
     "first_pag": "5",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10957.pdf#page=5",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1703313.0,
+    "avaluo_str": "$1,703,313",
+    "avaluo_nota": "Explícito (pericial)",
+    "descuento_pct": 46.7
   },
   {
     "id": 10,
@@ -249,7 +285,11 @@ window.REMATES_DATA = [
     "first_pag": "7",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10957.pdf#page=7",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 3515000.0,
+    "avaluo_str": "$3,515,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 11,
@@ -274,7 +314,11 @@ window.REMATES_DATA = [
     "first_pag": "9",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=9",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1700000.0,
+    "avaluo_str": "$1,700,000",
+    "avaluo_nota": "Explícito (pericial)",
+    "descuento_pct": 64.4
   },
   {
     "id": 12,
@@ -299,7 +343,11 @@ window.REMATES_DATA = [
     "first_pag": "10",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=10",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 10405300.0,
+    "avaluo_str": "$10,405,300",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 13,
@@ -324,7 +372,11 @@ window.REMATES_DATA = [
     "first_pag": "7",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10957.pdf#page=7",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 12280000.0,
+    "avaluo_str": "$12,280,000",
+    "avaluo_nota": "Explícito (avalúo)",
+    "descuento_pct": 33.3
   },
   {
     "id": 14,
@@ -349,7 +401,11 @@ window.REMATES_DATA = [
     "first_pag": "13",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=13",
     "poe_prev": "POE_2026-10-05_Num40_Sec2_ID10932.pdf",
-    "poe_prev_pag": "9"
+    "poe_prev_pag": "9",
+    "avaluo": 2745900.0,
+    "avaluo_str": "$2,745,900",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 15,
@@ -374,7 +430,11 @@ window.REMATES_DATA = [
     "first_pag": "7",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10953.pdf#page=7",
     "poe_prev": "POE_2026-09-07_Num36_Sec2_ID10912.pdf",
-    "poe_prev_pag": "4-5"
+    "poe_prev_pag": "4-5",
+    "avaluo": 2502999.99,
+    "avaluo_str": "$2,503,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 16,
@@ -399,7 +459,11 @@ window.REMATES_DATA = [
     "first_pag": "2",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10968.pdf#page=2",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 5625000.0,
+    "avaluo_str": "$5,625,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 17,
@@ -424,7 +488,11 @@ window.REMATES_DATA = [
     "first_pag": "5",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10968.pdf#page=5",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 622999.99,
+    "avaluo_str": "$623,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 18,
@@ -449,7 +517,11 @@ window.REMATES_DATA = [
     "first_pag": "3",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10957.pdf#page=3",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1650000.0,
+    "avaluo_str": "$1,650,000",
+    "avaluo_nota": "Explícito (valor albacea)",
+    "descuento_pct": 0.0
   },
   {
     "id": 19,
@@ -474,7 +546,11 @@ window.REMATES_DATA = [
     "first_pag": "4",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10968.pdf#page=4",
     "poe_prev": "POE_2026-10-05_Num40_Sec2_ID10932.pdf",
-    "poe_prev_pag": "3"
+    "poe_prev_pag": "3",
+    "avaluo": 972064.8,
+    "avaluo_str": "$972,065",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 20,
@@ -499,7 +575,11 @@ window.REMATES_DATA = [
     "first_pag": "4",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10968.pdf#page=4",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1990000.0,
+    "avaluo_str": "$1,990,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 21,
@@ -524,7 +604,11 @@ window.REMATES_DATA = [
     "first_pag": "46",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=46",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 4283466.0,
+    "avaluo_str": "$4,283,466",
+    "avaluo_nota": "Explícito (avalúo)",
+    "descuento_pct": 0.0
   },
   {
     "id": 22,
@@ -549,7 +633,11 @@ window.REMATES_DATA = [
     "first_pag": "11",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10957.pdf#page=11",
     "poe_prev": "POE_2026-09-28_Num39_Sec2_ID10929.pdf",
-    "poe_prev_pag": "6"
+    "poe_prev_pag": "6",
+    "avaluo": 2031584.12,
+    "avaluo_str": "$2,031,584",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 23,
@@ -574,7 +662,11 @@ window.REMATES_DATA = [
     "first_pag": "14",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10942.pdf#page=14",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 400315.98,
+    "avaluo_str": "$400,316",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 24,
@@ -599,7 +691,11 @@ window.REMATES_DATA = [
     "first_pag": "10",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10937.pdf#page=10",
     "poe_prev": "POE_2026-08-31_Num35_Sec2_ID10907.pdf",
-    "poe_prev_pag": "3"
+    "poe_prev_pag": "3",
+    "avaluo": 3567210.93,
+    "avaluo_str": "$3,567,211",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 25,
@@ -624,7 +720,11 @@ window.REMATES_DATA = [
     "first_pag": "7",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10937.pdf#page=7",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 520000.02,
+    "avaluo_str": "$520,000",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 26,
@@ -649,7 +749,11 @@ window.REMATES_DATA = [
     "first_pag": "2",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=2",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 352999.99,
+    "avaluo_str": "$353,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 27,
@@ -674,7 +778,11 @@ window.REMATES_DATA = [
     "first_pag": "6",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=6",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 350245.14,
+    "avaluo_str": "$350,245",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 28,
@@ -699,7 +807,11 @@ window.REMATES_DATA = [
     "first_pag": "12",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10942.pdf#page=12",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1391776.38,
+    "avaluo_str": "$1,391,776",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 29,
@@ -724,7 +836,11 @@ window.REMATES_DATA = [
     "first_pag": "4",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10924.pdf#page=4",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 864828.68,
+    "avaluo_str": "$864,829",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0
   },
   {
     "id": 30,
@@ -749,7 +865,11 @@ window.REMATES_DATA = [
     "first_pag": "7",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10968.pdf#page=7",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 2589579.42,
+    "avaluo_str": "$2,589,579",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 31,
@@ -774,7 +894,11 @@ window.REMATES_DATA = [
     "first_pag": "7",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=7",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1090000.01,
+    "avaluo_str": "$1,090,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 32,
@@ -799,7 +923,11 @@ window.REMATES_DATA = [
     "first_pag": "10",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10942.pdf#page=10",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1941600.0,
+    "avaluo_str": "$1,941,600",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 33,
@@ -824,7 +952,11 @@ window.REMATES_DATA = [
     "first_pag": "12",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10957.pdf#page=12",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 495000.0,
+    "avaluo_str": "$495,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 34,
@@ -849,7 +981,11 @@ window.REMATES_DATA = [
     "first_pag": "13",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10932.pdf#page=13",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 2511000.0,
+    "avaluo_str": "$2,511,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 35,
@@ -874,7 +1010,11 @@ window.REMATES_DATA = [
     "first_pag": "11",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10957.pdf#page=11",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1842999.99,
+    "avaluo_str": "$1,843,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 36,
@@ -899,7 +1039,11 @@ window.REMATES_DATA = [
     "first_pag": "7",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10948.pdf#page=7",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 4358854.02,
+    "avaluo_str": "$4,358,854",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 37,
@@ -924,7 +1068,11 @@ window.REMATES_DATA = [
     "first_pag": "3",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=3",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 3481000.0,
+    "avaluo_str": "$3,481,000",
+    "avaluo_nota": "Explícito (pericial)",
+    "descuento_pct": 33.3
   },
   {
     "id": 38,
@@ -949,7 +1097,11 @@ window.REMATES_DATA = [
     "first_pag": "10",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10942.pdf#page=10",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1019475.0,
+    "avaluo_str": "$1,019,475",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 39,
@@ -974,7 +1126,11 @@ window.REMATES_DATA = [
     "first_pag": "14",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10942.pdf#page=14",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1769000.0,
+    "avaluo_str": "$1,769,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 40,
@@ -999,7 +1155,11 @@ window.REMATES_DATA = [
     "first_pag": "6",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10948.pdf#page=6",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1050000.0,
+    "avaluo_str": "$1,050,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 41,
@@ -1024,7 +1184,11 @@ window.REMATES_DATA = [
     "first_pag": "6",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10937.pdf#page=6",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 759999.99,
+    "avaluo_str": "$760,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 42,
@@ -1049,7 +1213,11 @@ window.REMATES_DATA = [
     "first_pag": "14",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10932.pdf#page=14",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 2360000.0,
+    "avaluo_str": "$2,360,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 43,
@@ -1074,7 +1242,11 @@ window.REMATES_DATA = [
     "first_pag": "8",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10942.pdf#page=8",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 20753859.99,
+    "avaluo_str": "$20,753,860",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   },
   {
     "id": 44,
@@ -1099,7 +1271,11 @@ window.REMATES_DATA = [
     "first_pag": "41",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10942.pdf#page=41",
     "poe_prev": "POE_2026-09-28_Num39_Sec2_ID10929.pdf",
-    "poe_prev_pag": "12"
+    "poe_prev_pag": "12",
+    "avaluo": 811000.0,
+    "avaluo_str": "$811,000",
+    "avaluo_nota": "Explícito (avalúo)",
+    "descuento_pct": 33.3
   },
   {
     "id": 45,
@@ -1124,6 +1300,10 @@ window.REMATES_DATA = [
     "first_pag": "11",
     "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10948.pdf#page=11",
     "poe_prev": "",
-    "poe_prev_pag": ""
+    "poe_prev_pag": "",
+    "avaluo": 1800000.0,
+    "avaluo_str": "$1,800,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3
   }
 ];
