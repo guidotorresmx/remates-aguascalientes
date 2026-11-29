@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remates Judiciales · Aguascalientes (POE 2026)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --c-futura: #2563eb;
+      --c-remanente: #059669;
+      --c-rustico: #d97706;
+      --c-industrial: #7c3aed;
+      --c-reciente: #64748b;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      text-decoration: none; cursor: pointer; transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff !important; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      cursor: pointer; transition: 0.15s;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab:not(.active):hover { border-color: var(--primary); }
+
+    .filters-bar {
+      padding: 10px 18px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; transition: 0.15s;
+    }
+    .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="search"], select {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12.5px; outline: none;
+    }
+    input[type="search"] { width: 220px; }
+    input[type="search"]:focus, select:focus { border-color: var(--primary); }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(360px, 1.05fr) minmax(380px, 1fr);
+      min-height: 580px;
+    }
+    @media (max-width: 1020px) {
+      .workspace { grid-template-columns: 1fr; }
+      .map-pane { height: 430px !important; position: static !important; }
+    }
+
+    .map-pane {
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 170px);
+      min-height: 460px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    #map { flex: 1; width: 100%; z-index: 1; }
+    .map-subbar {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 7px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .legend-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; vertical-align: middle; }
+
+    .list-pane {
+      overflow-y: auto;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .stats-row strong { color: var(--text); }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    thead th {
+      text-align: left; padding: 9px 10px; font-size: 11.5px; text-transform: uppercase;
+      letter-spacing: 0.03em; color: var(--muted); background: var(--surface-alt);
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-alt); }
+    tbody tr.selected { background: rgba(37, 99, 235, 0.12); }
+    tbody td { padding: 9px 10px; vertical-align: top; line-height: 1.4; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap;
+    }
+    .price-cell { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .subtext { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .link-sm {
+      display: inline-block; color: var(--primary); font-weight: 600;
+      text-decoration: none; white-space: nowrap; font-size: 12px;
+    }
+    .link-sm:hover { text-decoration: underline; }
+    .links-col { display: flex; flex-direction: column; gap: 3px; }
+
+    /* Price pill markers on Leaflet */
+    .price-pin {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 3px 8px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
+      color: #fff; white-space: nowrap; border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42);
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s;
+    }
+    .price-pin:hover, .price-pin.active-pin {
+      transform: translate(-50%, -50%) scale(1.18);
+      z-index: 9999 !important;
+      border-color: #fde047;
+    }
+    .pin-futura { background: var(--c-futura); }
+    .pin-remanente { background: var(--c-remanente); }
+    .pin-rustico { background: var(--c-rustico); }
+    .pin-industrial { background: var(--c-industrial); }
+    .pin-reciente { background: var(--c-reciente); }
+
+    .pop-box { min-width: 235px; font-family: system-ui, sans-serif; color: #0f172a; }
+    .pop-title { font-weight: 700; font-size: 13.5px; margin-bottom: 3px; }
+    .pop-price { font-weight: 800; font-size: 16px; color: #059669; margin-bottom: 5px; }
+    .pop-row { font-size: 12px; color: #334155; margin-bottom: 3px; line-height: 1.35; }
+    .pop-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .pop-btn {
+      display: inline-block; padding: 4px 9px; border-radius: 6px; font-size: 11.5px;
+      font-weight: 700; text-decoration: none; color: #fff !important; background: #2563eb;
+    }
+    .pop-btn.pdf { background: #0f766e; }
+    .pop-btn.ext { background: #475569; }
+    .footnote { font-size: 11.5px; color: var(--muted); padding: 4px 2px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Remates Judiciales · Aguascalientes</h1>
+      <p>Extraído del Periódico Oficial del Estado (Sept–Nov 2026 · Corte: 29 nov 2026)</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn" href="remates_todos_aguascalientes.csv" download>⬇ CSV</a>
+      <a class="btn" href="remates_aguascalientes.kml" download>⬇ KML (Google Earth / My Maps)</a>
+      <button class="btn" id="btnTheme" title="Cambiar tema">🌙 Tema</button>
+    </div>
+  </header>
+
+  <div class="tabs-bar">
+    <div class="tabs" id="secTabs">
+      <button class="tab active" data-sec="sec1">1. Ags: Futuras y No Compradas (25)</button>
+      <button class="tab" data-sec="sec3">2. Ags: Recientes Nov 2026 (16)</button>
+      <button class="tab" data-sec="sec2">3. Otros Estados (4)</button>
+      <button class="tab" data-sec="all">Todas (45)</button>
+    </div>
+    <div class="chip-group">
+      <button class="btn" id="btnMetro">🎯 Metro Ags</button>
+      <button class="btn" id="btnFit">🗺️ Ajustar mapa</button>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <div class="chip-group" id="catChips">
+      <button class="chip active" data-cat="all">Todos</button>
+      <button class="chip" data-cat="casa">Casas / Deptos</button>
+      <button class="chip" data-cat="rustico">Parcelas / Terrenos</button>
+      <button class="chip" data-cat="industrial">Lote Industrial</button>
+      <button class="chip" data-cat="remanente">Solo 2ª/3ª Alm. o Reprog.</button>
+    </div>
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Buscar calle, fracc. o municipio..." />
+      <select id="maxPrice">
+        <option value="0">Cualquier precio</option>
+        <option value="500000">Hasta $500K</option>
+        <option value="1000000">Hasta $1M</option>
+        <option value="2000000">Hasta $2M</option>
+        <option value="5000000">Hasta $5M</option>
+      </select>
+      <select id="sortBy">
+        <option value="default">Orden: Fecha subasta</option>
+        <option value="price_asc">Menor precio primero</option>
+        <option value="price_desc">Mayor precio primero</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="map-pane">
+      <div id="map"></div>
+      <div class="map-subbar">
+        <div class="legend-inline">
+          <span><span class="dot" style="background:var(--c-futura)"></span>Casa 1ª Alm.</span>
+          <span><span class="dot" style="background:var(--c-remanente)"></span>Casa 2ª/3ª/Reprog.</span>
+          <span><span class="dot" style="background:var(--c-rustico)"></span>Parcela / Terreno</span>
+          <span><span class="dot" style="background:var(--c-industrial)"></span>Industrial</span>
+          <span><span class="dot" style="background:var(--c-reciente)"></span>Reciente Nov 2026</span>
+        </div>
+        <span id="mapCounter">25 pines</span>
+      </div>
+    </div>
+
+    <div class="list-pane">
+      <div class="stats-row">
+        <span id="resultSummary">Mostrando <strong>25</strong> inmuebles</span>
+        <span>Haz clic en una fila para ubicarla en el mapa</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Estatus y Fecha</th>
+              <th>Dirección y Superficie</th>
+              <th>Postura Legal</th>
+              <th>Mapa</th>
+              <th>Periódico PDF</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <p class="footnote">
+        * Notas: Los precios corresponden a la <strong>postura legal</strong> publicada en el edicto (generalmente 2/3 del avalúo, con rebajas de 10%–20% en 2ª/3ª almoneda). En la entrada de Fracc. Villalta ($415,333*) el edicto tiene errata entre cifra y letra ("trescientos treinta mil pesos"). En la entrada de Fracc. El Cedazo ($1,135,542*) aplica adicionalmente el 20% por 3ª almoneda. Los enlaces de <em>PDF local</em> abren el ejemplar descargado directamente en este repositorio en la página del edicto.
+      </p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const DATA = window.REMATES_DATA || [];
+
+    // Theme toggle
+    const btnTheme = document.getElementById('btnTheme');
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+    function syncThemeBtn() {
+      btnTheme.textContent = document.documentElement.classList.contains('dark') ? '☀️ Claro' : '🌙 Oscuro';
+    }
+    syncThemeBtn();
+    btnTheme.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      syncThemeBtn();
+    });
+
+    // Leaflet map
+    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    });
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: '&copy; Esri Satellite'
+    });
+    const map = L.map('map', { center: [21.898, -102.290], zoom: 12, layers: [osm] });
+    L.control.layers({ 'Calles (OSM)': osm, 'Satélite': sat }).addTo(map);
+    const markersLayer = L.layerGroup().addTo(map);
+
+    let state = {
+      sec: 'sec1',
+      cat: 'all',
+      q: '',
+      maxPrice: 0,
+      sort: 'default',
+      selectedId: null
+    };
+    let markerById = {};
+
+    function colorMeta(p) {
+      if (p.cat === 'industrial') return { cls: 'pin-industrial', bg: 'var(--c-industrial)' };
+      if (p.cat === 'rustico') return { cls: 'pin-rustico', bg: 'var(--c-rustico)' };
+      if (p.st === 'reciente') return { cls: 'pin-reciente', bg: 'var(--c-reciente)' };
+      if (p.st === 'remanente') return { cls: 'pin-remanente', bg: 'var(--c-remanente)' };
+      return { cls: 'pin-futura', bg: 'var(--c-futura)' };
+    }
+
+    function getFiltered() {
+      const qNorm = state.q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      let list = DATA.filter(p => {
+        if (state.sec !== 'all' && p.sec !== state.sec) return false;
+        if (state.cat === 'remanente' && p.st !== 'remanente') return false;
+        if (state.cat !== 'all' && state.cat !== 'remanente' && p.cat !== state.cat) return false;
+        if (state.maxPrice > 0 && p.precio > state.maxPrice) return false;
+        if (qNorm) {
+          const hay = `${p.dir} ${p.tipo} ${p.estatus} ${p.fecha}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (!hay.includes(qNorm)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'price_asc') list = [...list].sort((a, b) => a.precio - b.precio);
+      else if (state.sort === 'price_desc') list = [...list].sort((a, b) => b.precio - a.precio);
+      return list;
+    }
+
+    function popupHtml(p) {
+      const prevBtn = p.poe_prev
+        ? `<a class="pop-btn ext" href="periodicos/${p.poe_prev}#page=${p.poe_prev_pag.split('-')[0]}" target="_blank" rel="noopener">1ª Alm. PDF</a>`
+        : '';
+      return `
+        <div class="pop-box">
+          <div class="pop-title">${p.tipo}</div>
+          <div class="pop-price">${p.precio_str} MXN</div>
+          <div class="pop-row"><strong>Estatus:</strong> ${p.estatus}</div>
+          <div class="pop-row"><strong>Subasta:</strong> ${p.fecha}</div>
+          <div class="pop-row"><strong>Dirección:</strong> ${p.dir}</div>
+          <div class="pop-row"><strong>Superficie:</strong> ${p.sup} · <strong>Adeudo:</strong> ${p.fiscal}</div>
+          <div class="pop-row"><strong>Fuente:</strong> ${p.pdf} (p. ${p.pag})</div>
+          <div class="pop-actions">
+            <a class="pop-btn" href="${p.maps}" target="_blank" rel="noopener">Google Maps ↗</a>
+            <a class="pop-btn pdf" href="periodicos/${p.pdf}#page=${p.first_pag}" target="_blank" rel="noopener">PDF local (p. ${p.pag})</a>
+            <a class="pop-btn ext" href="${p.poe_url}" target="_blank" rel="noopener">POE Oficial</a>
+            ${prevBtn}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectRow(id, fly = false) {
+      state.selectedId = id;
+      document.querySelectorAll('#tableBody tr').forEach(tr => {
+        tr.classList.toggle('selected', Number(tr.dataset.id) === id);
+      });
+      document.querySelectorAll('.price-pin').forEach(el => {
+        el.classList.toggle('active-pin', Number(el.dataset.id) === id);
+      });
+      const m = markerById[id];
+      if (m && fly) {
+        const ll = m.getLatLng();
+        map.flyTo(ll, Math.max(map.getZoom(), 14), { duration: 0.55 });
+        setTimeout(() => m.openPopup(), 300);
+      }
+    }
+
+    function render(autoFit = false) {
+      const list = getFiltered();
+      markersLayer.clearLayers();
+      markerById = {};
+
+      list.forEach(p => {
+        const cm = colorMeta(p);
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="price-pin ${cm.cls} ${state.selectedId === p.id ? 'active-pin' : ''}" data-id="${p.id}">${p.short}</div>`,
+          iconSize: [0, 0]
+        });
+        const m = L.marker([p.lat, p.lon], { icon }).addTo(markersLayer);
+        m.bindPopup(popupHtml(p), { maxWidth: 310 });
+        m.on('click', () => {
+          selectRow(p.id, false);
+          const row = document.querySelector(`#tableBody tr[data-id="${p.id}"]`);
+          if (row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        markerById[p.id] = m;
+      });
+
+      const tbody = document.getElementById('tableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">No se encontraron inmuebles con los filtros seleccionados.</td></tr>`;
+      } else {
+        tbody.innerHTML = list.map(p => {
+          const cm = colorMeta(p);
+          const fiscalTxt = p.fiscal && p.fiscal !== 'No reportado' ? `<div class="subtext">${p.fiscal}</div>` : '';
+          const prevLink = p.poe_prev
+            ? `<a class="link-sm" href="periodicos/${p.poe_prev}#page=${p.poe_prev_pag.split('-')[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Previo (p. ${p.poe_prev_pag})</a>`
+            : '';
+          return `
+            <tr data-id="${p.id}" class="${state.selectedId === p.id ? 'selected' : ''}">
+              <td><span class="badge" style="background:${cm.bg}">${p.tipo}</span></td>
+              <td>
+                <div>${p.estatus}</div>
+                <div class="subtext">${p.fecha}</div>
+              </td>
+              <td>
+                <div>${p.dir}</div>
+                <div class="subtext">Sup.: ${p.sup}</div>
+              </td>
+              <td>
+                <div class="price-cell">${p.precio_str}</div>
+                ${fiscalTxt}
+              </td>
+              <td>
+                <a class="link-sm" href="${p.maps}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Ver mapa ↗</a>
+              </td>
+              <td>
+                <div class="links-col">
+                  <a class="link-sm" href="periodicos/${p.pdf}#page=${p.first_pag}" target="_blank" rel="noopener" onclick="event.stopPropagation()">PDF (p. ${p.pag})</a>
+                  <a class="link-sm" style="color:var(--muted);font-weight:500" href="${p.poe_url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">POE oficial ↗</a>
+                  ${prevLink}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr').forEach(tr => {
+          tr.addEventListener('click', () => selectRow(Number(tr.dataset.id), true));
+        });
+      }
+
+      document.getElementById('mapCounter').textContent = `${list.length} pines`;
+      document.getElementById('resultSummary').innerHTML = `Mostrando <strong>${list.length}</strong> de ${DATA.length} inmuebles`;
+
+      if (autoFit && list.length) {
+        if (state.sec === 'sec1' || state.sec === 'sec3') {
+          map.setView([21.898, -102.290], 12);
+        } else {
+          map.fitBounds(list.map(p => [p.lat, p.lon]), { padding: [36, 36], maxZoom: 14 });
+        }
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll('#secTabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#secTabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.sec = btn.dataset.sec;
+        render(true);
+      });
+    });
+
+    document.querySelectorAll('#catChips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catChips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.cat = btn.dataset.cat;
+        render(false);
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.q = e.target.value;
+      render(false);
+    });
+    document.getElementById('maxPrice').addEventListener('change', e => {
+      state.maxPrice = Number(e.target.value);
+      render(false);
+    });
+    document.getElementById('sortBy').addEventListener('change', e => {
+      state.sort = e.target.value;
+      render(false);
+    });
+    document.getElementById('btnMetro').addEventListener('click', () => {
+      map.setView([21.898, -102.290], 12);
+    });
+    document.getElementById('btnFit').addEventListener('click', () => {
+      const list = getFiltered();
+      if (list.length) map.fitBounds(list.map(p => [p.lat, p.lon]), { padding: [36, 36], maxZoom: 14 });
+    });
+
+    render(false);
+  </script>
+</body>
+</html>
