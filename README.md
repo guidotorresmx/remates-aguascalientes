@@ -7,7 +7,7 @@ Sitio web estático con mapa interactivo (marcadores de precio) y tabla sincroni
 
 ## Contenido del repositorio
 - `index.html` y `data.js`: sitio estático con mapa Leaflet (Calles OSM / Satélite) y tabla bidireccionalmente sincronizados (al seleccionar o pasar el cursor en el mapa o en la tabla se resalta y enfoca la contraparte), columna de **Valuación Original** con porcentaje de descuento respecto a la postura legal, pestañas por sección, búsqueda, filtros y enlaces directos a Google Maps y al PDF fuente.
-- `periodicos/`: 12 ejemplares originales en PDF del Periódico Oficial del Estado de Aguascalientes (del 31 de agosto al 23 de noviembre de 2026).
+- `periodicos/`: 12 ejemplares originales en PDF del Periódico Oficial del Estado de Aguascalientes (del 31 de agosto al 23 de noviembre de 2026), subrayados por código de colores sobre cada edicto de remate (lila: juzgado/expediente; amarillo: fecha/almoneda; azul: dirección/superficie; verde: postura/avalúo; coral: adeudos fiscales y acreedores).
 - `remates_todos_aguascalientes.csv`: tabla completa (incluyendo valuación original y porcentaje de descuento) en formato CSV compatible con Excel.
 - `remates_aguascalientes.kml`: archivo KML con los 45 inmuebles organizados en 3 carpetas para importar en Google My Maps o Google Earth.
 
