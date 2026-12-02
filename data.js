@@ -1,5 +1,5 @@
 // Datos extraídos del Periódico Oficial del Estado de Aguascalientes (Sept–Nov 2026)
-// Fecha de corte: 29 de noviembre de 2026
+// Fecha de corte: 1 de diciembre de 2026
 window.REMATES_DATA = [
   {
     "id": 1,
@@ -89,7 +89,36 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 4,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "remanente",
+    "tipo": "Casa en condominio",
+    "estatus": "Futura + 2ª Alm. (-10%)",
+    "fecha": "02/12/2026 13:00",
+    "fecha_iso": "2026-12-02T13:00",
+    "short": "$2.53M",
+    "precio_str": "$2,534,074",
+    "precio": 2534074.47,
+    "sup": "200.00 m²",
+    "fiscal": "Fiscal: $7,657.75 · Acreedor: Cond. Tres Arroyos A.C.",
+    "dir": "Calle Arroyo Arrete #60 (Predio 10, Mza. D), Cond. Tres Arroyos, Jesús María, Ags.",
+    "lat": 21.93149,
+    "lon": -102.34402,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Arroyo+Arrete+60%2C+Condominio+Tres+Arroyos%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "6",
+    "first_pag": "6",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=6",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 4223457.45,
+    "avaluo_str": "$4,223,457",
+    "avaluo_nota": "Calculado (2/3 -10%)",
+    "descuento_pct": 40.0,
+    "id": 4
+  },
+  {
+    "id": 5,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -118,7 +147,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 5,
+    "id": 6,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -147,7 +176,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 6,
+    "id": 7,
     "sec": "sec1",
     "cat": "rustico",
     "st": "remanente",
@@ -176,7 +205,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 7,
+    "id": 8,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -205,7 +234,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 8,
+    "id": 9,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -234,7 +263,36 @@ window.REMATES_DATA = [
     "descuento_pct": 0.0
   },
   {
-    "id": 9,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa / Lote urbano (particular)",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "09/12/2026 10:00",
+    "fecha_iso": "2026-12-09T10:00",
+    "short": "$235K",
+    "precio_str": "$235,110",
+    "precio": 235110.0,
+    "sup": "130.00 m²",
+    "fiscal": "Fiscal: $11,958.00",
+    "dir": "Calle Santa Catalina (Lote 15, Mza. 63, Zona 01), Ejido Las Cumbres III / Los Pericos, Aguascalientes, Ags.",
+    "lat": 21.90711,
+    "lon": -102.24786,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Santa+Catalina%2C+Los+Pericos%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "13",
+    "first_pag": "13",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=13",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 352665.0,
+    "avaluo_str": "$352,665",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3,
+    "id": 10
+  },
+  {
+    "id": 11,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -263,7 +321,7 @@ window.REMATES_DATA = [
     "descuento_pct": 46.7
   },
   {
-    "id": 10,
+    "id": 12,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -292,7 +350,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 11,
+    "id": 13,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -321,7 +379,7 @@ window.REMATES_DATA = [
     "descuento_pct": 64.4
   },
   {
-    "id": 12,
+    "id": 14,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -350,7 +408,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 13,
+    "id": 15,
     "sec": "sec1",
     "cat": "industrial",
     "st": "futura",
@@ -379,7 +437,36 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 14,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa / Lote urbano",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "14/12/2026 13:00",
+    "fecha_iso": "2026-12-14T13:00",
+    "short": "$1.12M",
+    "precio_str": "$1,124,118",
+    "precio": 1124118.33,
+    "sup": "91.02 m²",
+    "fiscal": "Sin adeudo",
+    "dir": "Av. Hacienda José Ma. Morelos #322 (Lote 34, Mza. 54), Fracc. Real de Haciendas 2ª Etapa, Aguascalientes, Ags.",
+    "lat": 21.89022,
+    "lon": -102.23586,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Avenida+Hacienda+Jos%C3%A9+Mar%C3%ADa+Morelos+322%2C+Real+de+Haciendas%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "2",
+    "first_pag": "2",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=2",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 1686177.5,
+    "avaluo_str": "$1,686,178",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3,
+    "id": 16
+  },
+  {
+    "id": 17,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -408,7 +495,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 15,
+    "id": 18,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -437,7 +524,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 16,
+    "id": 19,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -466,7 +553,36 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 17,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa / Inmueble (particular)",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "11/01/2027 08:30",
+    "fecha_iso": "2027-01-11T08:30",
+    "short": "$2.06M",
+    "precio_str": "$2,060,000",
+    "precio": 2060000.0,
+    "sup": "No especificada",
+    "fiscal": "No especificado",
+    "dir": "Calle Eulalio Gutiérrez #445, Col. El Llanito, Aguascalientes, Ags.",
+    "lat": 21.87776,
+    "lon": -102.28573,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Eulalio+Guti%C3%A9rrez+445%2C+El+Llanito%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "11",
+    "first_pag": "11",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=11",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 2060000.0,
+    "avaluo_str": "$2,060,000",
+    "avaluo_nota": "Explícito (valor albacea)",
+    "descuento_pct": 0.0,
+    "id": 20
+  },
+  {
+    "id": 21,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -495,7 +611,36 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 18,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa / Lote urbano",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "15/01/2027 11:00",
+    "fecha_iso": "2027-01-15T11:00",
+    "short": "$1.78M",
+    "precio_str": "$1,783,304",
+    "precio": 1783303.66,
+    "sup": "140.00 m²",
+    "fiscal": "Fiscal: $8,083.00",
+    "dir": "Calle Ribier (Lote 7, Mza. 17), Fracc. Parras, Aguascalientes, Ags.",
+    "lat": 21.91135,
+    "lon": -102.27855,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Ribier%2C+Fraccionamiento+Parras%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "5",
+    "first_pag": "5",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=5",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 2674955.49,
+    "avaluo_str": "$2,674,955",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3,
+    "id": 22
+  },
+  {
+    "id": 23,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -524,7 +669,65 @@ window.REMATES_DATA = [
     "descuento_pct": 0.0
   },
   {
-    "id": 19,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa / Predio urbano",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "19/01/2027 11:00",
+    "fecha_iso": "2027-01-19T11:00",
+    "short": "$1.14M",
+    "precio_str": "$1,135,742",
+    "precio": 1135741.5,
+    "sup": "183.34 m²",
+    "fiscal": "Fiscal: $12,736.74",
+    "dir": "Calle Gámez Orozco (Predio 1, Lote 4, Mza. 64), Poblado de La Punta, Cosío, Ags.",
+    "lat": 22.32058,
+    "lon": -102.29211,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Edmundo+G%C3%A1mez+Orozco%2C+La+Punta%2C+Cos%C3%ADo%2C+Aguascalientes",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "3",
+    "first_pag": "3",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=3",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 1703612.25,
+    "avaluo_str": "$1,703,612",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3,
+    "id": 24
+  },
+  {
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa habitación",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "20/01/2027 13:00",
+    "fecha_iso": "2027-01-20T13:00",
+    "short": "$1.61M",
+    "precio_str": "$1,613,333",
+    "precio": 1613333.33,
+    "sup": "160.00 m²",
+    "fiscal": "Fiscal: $18,492.00",
+    "dir": "Calle de La Lava #212 (antes #210, Lote 68, Mza. 35), Fracc. Villas de la Cantera, Aguascalientes, Ags.",
+    "lat": 21.8513,
+    "lon": -102.3348,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+de+La+Lava+212%2C+Villas+de+la+Cantera%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "12",
+    "first_pag": "12",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=12",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 2420000.0,
+    "avaluo_str": "$2,420,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3,
+    "id": 25
+  },
+  {
+    "id": 26,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -553,7 +756,36 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 20,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa habitación (particular)",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "22/01/2027 11:00",
+    "fecha_iso": "2027-01-22T11:00",
+    "short": "$1.40M",
+    "precio_str": "$1,400,000",
+    "precio": 1400000.0,
+    "sup": "120.00 m²",
+    "fiscal": "Fiscal: $2,521.00",
+    "dir": "Calle Cruz del Sur #818, Fracc. Gómez Portugal, Aguascalientes, Ags.",
+    "lat": 21.87209,
+    "lon": -102.2661,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Cruz+del+Sur+818%2C+Fraccionamiento+G%C3%B3mez+Portugal%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "10",
+    "first_pag": "10",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=10",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 1400000.0,
+    "avaluo_str": "$1,400,000",
+    "avaluo_nota": "Explícito (100% avalúo)",
+    "descuento_pct": 0.0,
+    "id": 27
+  },
+  {
+    "id": 28,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -582,7 +814,36 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 21,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa en condominio",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "03/02/2027 11:00",
+    "fecha_iso": "2027-02-03T11:00",
+    "short": "$1.02M",
+    "precio_str": "$1,024,667",
+    "precio": 1024666.67,
+    "sup": "140.08 m²",
+    "fiscal": "Fiscal: $39,751.00 · Acreedor: FOVISSSTE",
+    "dir": "Paseo San Gerardo #216 Int. 12 (Cond. 92, Predio 12, Mza. 14, Lote 10), Aguascalientes, Ags.",
+    "lat": 21.80539,
+    "lon": -102.29456,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Paseo+San+Gerardo+216%2C+San+Gerardo%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-11-30_Num48_Sec2_ID10972.pdf",
+    "pag": "12",
+    "first_pag": "12",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10972.pdf#page=12",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 1537000.0,
+    "avaluo_str": "$1,537,000",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3,
+    "id": 29
+  },
+  {
+    "id": 30,
     "sec": "sec1",
     "cat": "rustico",
     "st": "remanente",
@@ -611,7 +872,7 @@ window.REMATES_DATA = [
     "descuento_pct": 0.0
   },
   {
-    "id": 22,
+    "id": 31,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -640,7 +901,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 23,
+    "id": 32,
     "sec": "sec1",
     "cat": "rustico",
     "st": "remanente",
@@ -669,7 +930,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 24,
+    "id": 33,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -698,7 +959,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 25,
+    "id": 34,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -727,7 +988,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 26,
+    "id": 35,
     "sec": "sec2",
     "cat": "casa",
     "st": "futura",
@@ -756,7 +1017,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 27,
+    "id": 36,
     "sec": "sec2",
     "cat": "casa",
     "st": "futura",
@@ -785,7 +1046,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 28,
+    "id": 37,
     "sec": "sec2",
     "cat": "rustico",
     "st": "remanente",
@@ -814,7 +1075,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 29,
+    "id": 38,
     "sec": "sec2",
     "cat": "casa",
     "st": "remanente",
@@ -843,7 +1104,7 @@ window.REMATES_DATA = [
     "descuento_pct": 40.0
   },
   {
-    "id": 30,
+    "id": 39,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -872,7 +1133,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 31,
+    "id": 40,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -901,7 +1162,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 32,
+    "id": 41,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -930,7 +1191,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 33,
+    "id": 42,
     "sec": "sec3",
     "cat": "rustico",
     "st": "reciente",
@@ -959,7 +1220,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 34,
+    "id": 43,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -988,7 +1249,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 35,
+    "id": 44,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1017,7 +1278,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 36,
+    "id": 45,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1046,7 +1307,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 37,
+    "id": 46,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1075,7 +1336,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 38,
+    "id": 47,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1104,7 +1365,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 39,
+    "id": 48,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1133,7 +1394,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 40,
+    "id": 49,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1162,7 +1423,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 41,
+    "id": 50,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1191,7 +1452,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 42,
+    "id": 51,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1220,7 +1481,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 43,
+    "id": 52,
     "sec": "sec3",
     "cat": "rustico",
     "st": "reciente",
@@ -1249,7 +1510,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 44,
+    "id": 53,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1278,7 +1539,7 @@ window.REMATES_DATA = [
     "descuento_pct": 33.3
   },
   {
-    "id": 45,
+    "id": 54,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",

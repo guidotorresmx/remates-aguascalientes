@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>Remates Judiciales — Periódico Oficial de Aguascalientes (2026)</name>
-    <Folder><name>1. Aguascalientes — Futuras y No Compradas (25)</name>
+    <Folder><name>1. Aguascalientes — Futuras y No Compradas (34)</name>
       <Placemark><name>$1.07M — Casa habitación (Futura — 1ª Alm.)</name><description>Valuación original: $1,605,000 MXN (Calculado (base 2/3))
 Postura legal: $1,070,000 MXN (-33.3%)
 Subasta: 02/12/2026 12:00
@@ -27,6 +27,14 @@ Dirección: Calle Soria #134, Fracc. España, Aguascalientes, Ags.
 Superficie: 200.00 m² | Adeudo: Predial: $9,084.00
 Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 9)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Soria+134%2C+Fraccionamiento+Espa%C3%B1a%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.31268,21.86756,0</coordinates></Point></Placemark>
+      <Placemark><name>$2.53M — Casa en condominio (Futura + 2ª Alm. (-10%))</name><description>Valuación original: $4,223,457 MXN (Calculado (2/3 -10%))
+Postura legal: $2,534,074 MXN (-40.0%)
+Subasta: 02/12/2026 13:00
+Estatus: Futura + 2ª Alm. (-10%)
+Dirección: Calle Arroyo Arrete #60 (Predio 10, Mza. D), Cond. Tres Arroyos, Jesús María, Ags.
+Superficie: 200.00 m² | Adeudo: Fiscal: $7,657.75 · Acreedor: Cond. Tres Arroyos A.C.
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 6)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Arroyo+Arrete+60%2C+Condominio+Tres+Arroyos%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.34402,21.93149,0</coordinates></Point></Placemark>
       <Placemark><name>$1.16M — Casa habitación (Futura + 2ª Alm. (-10%))</name><description>Valuación original: $1,939,000 MXN (Calculado (2/3 -10%))
 Postura legal: $1,163,400 MXN (-40.0%)
 Subasta: 03/12/2026 11:00
@@ -67,6 +75,14 @@ Dirección: Calle Villa de Arriaga #104, Fracc. Villa las Palmas, Aguascalientes
 Superficie: 90.00 m² | Adeudo: Predial: $6,870.00
 Fuente: POE_2026-10-26_Num43_Sec2_ID10948.pdf (p. 10)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Villa+de+Arriaga+104%2C+Villa+las+Palmas%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.23316,21.86023,0</coordinates></Point></Placemark>
+      <Placemark><name>$235K — Casa / Lote urbano (particular) (Futura — 1ª Alm.)</name><description>Valuación original: $352,665 MXN (Calculado (base 2/3))
+Postura legal: $235,110 MXN (-33.3%)
+Subasta: 09/12/2026 10:00
+Estatus: Futura — 1ª Alm.
+Dirección: Calle Santa Catalina (Lote 15, Mza. 63, Zona 01), Ejido Las Cumbres III / Los Pericos, Aguascalientes, Ags.
+Superficie: 130.00 m² | Adeudo: Fiscal: $11,958.00
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 13)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Santa+Catalina%2C+Los+Pericos%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.24786,21.90711,0</coordinates></Point></Placemark>
       <Placemark><name>$1.14M* — Casa habitación (Futura + 3ª Alm. (-20%))</name><description>Valuación original: $1,703,313 MXN (Explícito (pericial))
 Postura legal: $1,135,542* MXN (-46.7%)
 Subasta: 09/12/2026 10:30
@@ -107,6 +123,14 @@ Dirección: Calle 2-E, Lote 15, Mza. 0, Ciudad Industrial, Aguascalientes, Ags.
 Superficie: 2,574.25 m² | Adeudo: No reportado
 Fuente: POE_2026-11-09_Num45_Sec2_ID10957.pdf (p. 7)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+2-E%2C+Ciudad+Industrial%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.28555,21.84067,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.12M — Casa / Lote urbano (Futura — 1ª Alm.)</name><description>Valuación original: $1,686,178 MXN (Calculado (base 2/3))
+Postura legal: $1,124,118 MXN (-33.3%)
+Subasta: 14/12/2026 13:00
+Estatus: Futura — 1ª Alm.
+Dirección: Av. Hacienda José Ma. Morelos #322 (Lote 34, Mza. 54), Fracc. Real de Haciendas 2ª Etapa, Aguascalientes, Ags.
+Superficie: 91.02 m² | Adeudo: Sin adeudo
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 2)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Avenida+Hacienda+Jos%C3%A9+Mar%C3%ADa+Morelos+322%2C+Real+de+Haciendas%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.23586,21.89022,0</coordinates></Point></Placemark>
       <Placemark><name>$1.65M — Casa en condominio (Futura + 2ª Alm. (-10%))</name><description>Valuación original: $2,745,900 MXN (Calculado (2/3 -10%))
 Postura legal: $1,647,540 MXN (-40.0%)
 Subasta: 16/12/2026 13:00
@@ -131,6 +155,14 @@ Dirección: Calle Montecarlo, Lote 17, Mza. 9, Lomas del Campestre 2ª Sec., Ags
 Superficie: 338.86 m² | Adeudo: Fiscal: $91,195.00
 Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 2-3)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Montecarlo%2C+Lomas+del+Campestre+2da+Secci%C3%B3n%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.316,21.925,0</coordinates></Point></Placemark>
+      <Placemark><name>$2.06M — Casa / Inmueble (particular) (Futura — 1ª Alm.)</name><description>Valuación original: $2,060,000 MXN (Explícito (valor albacea))
+Postura legal: $2,060,000 MXN (-0.0%)
+Subasta: 11/01/2027 08:30
+Estatus: Futura — 1ª Alm.
+Dirección: Calle Eulalio Gutiérrez #445, Col. El Llanito, Aguascalientes, Ags.
+Superficie: No especificada | Adeudo: No especificado
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 11)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Eulalio+Guti%C3%A9rrez+445%2C+El+Llanito%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.28573,21.87776,0</coordinates></Point></Placemark>
       <Placemark><name>$415K* — Casa en condominio (Futura — 1ª Alm.)</name><description>Valuación original: $623,000 MXN (Calculado (base 2/3))
 Postura legal: $415,333* MXN (-33.3%)
 Subasta: 14/01/2027 13:00
@@ -139,6 +171,14 @@ Dirección: Calle Villa Hermosa, Lote 13, Cond. 3, Fracc. Villalta, Aguascalient
 Superficie: 75.00 m² | Adeudo: Fiscal: $9,665.00
 Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 5)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Villa+Hermosa%2C+Fraccionamiento+Villalta%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.24353,21.85482,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.78M — Casa / Lote urbano (Futura — 1ª Alm.)</name><description>Valuación original: $2,674,955 MXN (Calculado (base 2/3))
+Postura legal: $1,783,304 MXN (-33.3%)
+Subasta: 15/01/2027 11:00
+Estatus: Futura — 1ª Alm.
+Dirección: Calle Ribier (Lote 7, Mza. 17), Fracc. Parras, Aguascalientes, Ags.
+Superficie: 140.00 m² | Adeudo: Fiscal: $8,083.00
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 5)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Ribier%2C+Fraccionamiento+Parras%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.27855,21.91135,0</coordinates></Point></Placemark>
       <Placemark><name>$1.65M — Casa / Inmueble (Futura — 1ª Alm.)</name><description>Valuación original: $1,650,000 MXN (Explícito (valor albacea))
 Postura legal: $1,650,000 MXN (-0.0%)
 Subasta: 19/01/2027 10:30
@@ -147,6 +187,22 @@ Dirección: Calle Otilio Montaño #207, Fracc. Insurgentes, Aguascalientes, Ags.
 Superficie: 201.00 m² | Adeudo: Predial: $4,638.00
 Fuente: POE_2026-11-09_Num45_Sec2_ID10957.pdf (p. 3)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Otilio+Monta%C3%B1o+207%2C+Fraccionamiento+Insurgentes%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.3051,21.8504,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.14M — Casa / Predio urbano (Futura — 1ª Alm.)</name><description>Valuación original: $1,703,612 MXN (Calculado (base 2/3))
+Postura legal: $1,135,742 MXN (-33.3%)
+Subasta: 19/01/2027 11:00
+Estatus: Futura — 1ª Alm.
+Dirección: Calle Gámez Orozco (Predio 1, Lote 4, Mza. 64), Poblado de La Punta, Cosío, Ags.
+Superficie: 183.34 m² | Adeudo: Fiscal: $12,736.74
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 3)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Edmundo+G%C3%A1mez+Orozco%2C+La+Punta%2C+Cos%C3%ADo%2C+Aguascalientes</description><Point><coordinates>-102.29211,22.32058,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.61M — Casa habitación (Futura — 1ª Alm.)</name><description>Valuación original: $2,420,000 MXN (Calculado (base 2/3))
+Postura legal: $1,613,333 MXN (-33.3%)
+Subasta: 20/01/2027 13:00
+Estatus: Futura — 1ª Alm.
+Dirección: Calle de La Lava #212 (antes #210, Lote 68, Mza. 35), Fracc. Villas de la Cantera, Aguascalientes, Ags.
+Superficie: 160.00 m² | Adeudo: Fiscal: $18,492.00
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 12)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+de+La+Lava+212%2C+Villas+de+la+Cantera%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.3348,21.8513,0</coordinates></Point></Placemark>
       <Placemark><name>$648K — Casa / Lote urbano (Futura + Reprogramada)</name><description>Valuación original: $972,065 MXN (Calculado (base 2/3))
 Postura legal: $648,043 MXN (-33.3%)
 Subasta: 21/01/2027 13:30
@@ -155,6 +211,14 @@ Dirección: Calle José Antonio Velarde #340, Fracc. José López Portillo, Agua
 Superficie: 120.00 m² | Adeudo: Fiscal: $581.00
 Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 4)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Jos%C3%A9+Antonio+Velarde+340%2C+Jos%C3%A9+L%C3%B3pez+Portillo%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.32297,21.85221,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.40M — Casa habitación (particular) (Futura — 1ª Alm.)</name><description>Valuación original: $1,400,000 MXN (Explícito (100% avalúo))
+Postura legal: $1,400,000 MXN (-0.0%)
+Subasta: 22/01/2027 11:00
+Estatus: Futura — 1ª Alm.
+Dirección: Calle Cruz del Sur #818, Fracc. Gómez Portugal, Aguascalientes, Ags.
+Superficie: 120.00 m² | Adeudo: Fiscal: $2,521.00
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 10)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Cruz+del+Sur+818%2C+Fraccionamiento+G%C3%B3mez+Portugal%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.2661,21.87209,0</coordinates></Point></Placemark>
       <Placemark><name>$1.33M — Casa / Lote urbano (Futura — 1ª Alm.)</name><description>Valuación original: $1,990,000 MXN (Calculado (base 2/3))
 Postura legal: $1,326,667 MXN (-33.3%)
 Subasta: 25/01/2027 11:00
@@ -163,6 +227,14 @@ Dirección: Calle Los Pesebres, Lote 28, Mza. 7, Ejido Los Pocitos, Aguascalient
 Superficie: 143.00 m² | Adeudo: Fiscal: $19,403.00
 Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 4-5)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Los+Pesebres%2C+Los+Pocitos%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.30909,21.903,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.02M — Casa en condominio (Futura — 1ª Alm.)</name><description>Valuación original: $1,537,000 MXN (Calculado (base 2/3))
+Postura legal: $1,024,667 MXN (-33.3%)
+Subasta: 03/02/2027 11:00
+Estatus: Futura — 1ª Alm.
+Dirección: Paseo San Gerardo #216 Int. 12 (Cond. 92, Predio 12, Mza. 14, Lote 10), Aguascalientes, Ags.
+Superficie: 140.08 m² | Adeudo: Fiscal: $39,751.00 · Acreedor: FOVISSSTE
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 12)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Paseo+San+Gerardo+216%2C+San+Gerardo%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.29456,21.80539,0</coordinates></Point></Placemark>
       <Placemark><name>$4.28M — Parcelas ejidales (7) (Futura + 2ª Alm.)</name><description>Valuación original: $4,283,466 MXN (Explícito (avalúo))
 Postura legal: $4,283,466 MXN (-0.0%)
 Subasta: 18/02/2027 10:30
