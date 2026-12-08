@@ -22,3 +22,13 @@ Sitio web estático con mapa interactivo (marcadores de precio) y tabla sincroni
    - Cubre/verifica adeudos fiscales y cancelación de gravámenes anteriores.
    - El juez requiere al deudor para firmar la escritura pública ante el notario que designes en **3 días**; en caso de negativa, el juez firma en rebeldía.
    - Tramita la entrega material y jurídica de la posesión (o lanzamiento judicial si está ocupado).
+
+## Cómo checar el estatus actual de una casa en el juzgado
+El Periódico Oficial no publica el resultado de las subastas, pero puedes verificar gratis y **sin registro** qué pasó con cualquier expediente civil o familiar en el portal público del **Poder Judicial de Aguascalientes**:
+1. Abre el PDF subrayado del inmueble y copia el **Juzgado** y el **número de expediente** (resaltados en lila).
+2. Entra a **Consulta por expediente (MAJAT):** http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/HistorialDeAcuerdos (o a las listas diarias en http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/ListaDeAcuerdos).
+3. Selecciona **Área** (juzgado), **Materia** (`CIVIL` o `FAMILIAR`), **Tipo de documento** (`EXPEDIENTE`) y escribe el número en **Consecutivo** (ej. `1182/2022`).
+4. Revisa los acuerdos a partir de la fecha de subasta:
+   - *"NO ES POSIBLE REMATAR" / "NO SE ENCUENTRA DEBIDAMENTE PREPARADA" / "SE DIFIERE" / "SE DECLARA DESIERTA"* → **No se vendió**, pendiente nueva fecha.
+   - *"SE SEÑALAN LAS ... PARA SEGUNDA/TERCERA ALMONEDA"* → **Nueva fecha ya fijada** (a menudo aparece aquí antes que en el POE).
+   - *"SE APRUEBA EL REMATE" / "SE ADJUDICA"* → **Ya fue comprada/adjudicada**.

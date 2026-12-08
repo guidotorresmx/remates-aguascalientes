@@ -175,3 +175,14 @@ Verifica que GitHub Pages termine de compilar sin errores (`"status": "built"`, 
 ```bash
 gh api repos/guidotorresmx/remates-aguascalientes/pages/builds/latest
 ```
+
+---
+
+## Cómo verificar el estatus en vivo de un expediente (Listas de Acuerdos)
+
+Cuando el usuario pregunte qué pasó con una subasta pasada (si se vendió, quedó desierta o se reprogramó) y no exista aún un nuevo edicto en el POE, consulta el portal público del **Poder Judicial del Estado de Aguascalientes** (sin login ni CAPTCHA):
+
+- **Consulta por expediente:** `http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/HistorialDeAcuerdos`
+- **Lista de Acuerdos diaria:** `http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/ListaDeAcuerdos`
+
+Filtros: `Área` (ej. `JUZGADO TERCERO CIVIL`), `Materia` (`CIVIL` o `FAMILIAR`), `Tipo de documento` (`EXPEDIENTE`), `Consecutivo` (`NNNN/AAAA` extraído del PDF del edicto). *(Nota: no usar `Consulta Autos y Resoluciones` porque requiere inicio de sesión; los remates laborales/agrarios/foráneos se consultan en su tribunal respectivo).*

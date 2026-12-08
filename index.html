@@ -476,6 +476,17 @@
               <li><strong>Posesión material:</strong> tramita la entrega material ante el juzgado; si el inmueble está ocupado, se ordena requerimiento voluntario y, en su caso, lanzamiento judicial.</li>
             </ol>
           </div>
+          <div class="guide-box" style="grid-column: 1 / -1;">
+            <h3>3. Cómo checar si una casa ya se vendió o sigue disponible (Listas de Acuerdos)</h3>
+            <p style="font-size:12px;color:var(--muted);margin:4px 0 8px;">
+              El Periódico Oficial no publica resultados de subastas, pero puedes verificar gratis y <strong>sin registro</strong> el estatus real del expediente en el portal del Poder Judicial de Aguascalientes:
+            </p>
+            <ol>
+              <li>Abre el <strong>PDF subrayado</strong> del inmueble y copia el <strong>Juzgado</strong> y el <strong>número de expediente</strong> (resaltados en <strong>lila</strong>, p. ej. <code>JUZGADO TERCERO DE LO CIVIL</code>, <code>1182/2022</code>).</li>
+              <li>Entra a <a href="http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/HistorialDeAcuerdos" target="_blank" rel="noopener"><strong>Consulta por expediente (MAJAT — Poder Judicial Ags.)</strong></a>, elige <strong>Área</strong> (juzgado), <strong>Materia</strong> (<code>CIVIL</code> o <code>FAMILIAR</code>), <strong>Tipo de documento:</strong> <code>EXPEDIENTE</code> y escribe el número en <strong>Consecutivo</strong>.</li>
+              <li>Revisa los acuerdos a partir de la fecha de subasta (<a href="#" onclick="event.preventDefault();openGuide('estatus')">ver guía completa y significado de cada acuerdo</a>).</li>
+            </ol>
+          </div>
         </div>
       </details>
     </div>
@@ -491,7 +502,8 @@
       <div class="modal-tabs">
         <button class="mtab active" data-panel="participar">1. Cómo participar (antes y durante)</button>
         <button class="mtab" data-panel="ganar">2. Qué hacer cuando ganas la subasta</button>
-        <button class="mtab" data-panel="tips">3. Diferencias por juzgado y riesgos</button>
+        <button class="mtab" data-panel="estatus">3. Checar estatus en juzgado</button>
+        <button class="mtab" data-panel="tips">4. Diferencias por juzgado y riesgos</button>
       </div>
       <div class="modal-body">
         <!-- Panel 1 -->
@@ -589,7 +601,53 @@
           </ol>
         </div>
 
-        <!-- Panel 3 -->
+        <!-- Panel 3: Checar estatus en juzgado -->
+        <div class="mpanel" id="panel-estatus">
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <strong>Toma el Juzgado y Expediente del PDF subrayado</strong><br />
+                Abre el PDF local del inmueble en la tabla o el mapa. En el texto resaltado en color <strong>lila</strong> verás el juzgado exacto (p. ej. <em>Juzgado Tercero de lo Civil</em>, <em>Juzgado Segundo de lo Familiar</em>, <em>Juzgado Mixto de Jesús María</em>) y el número de expediente (p. ej. <code>1182/2022</code>).
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <strong>Abre la consulta pública de Listas de Acuerdos (sin usuario ni contraseña)</strong><br />
+                Ingresa directamente al portal público MAJAT del Poder Judicial del Estado de Aguascalientes:<br />
+                • <a href="http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/HistorialDeAcuerdos" target="_blank" rel="noopener"><strong>Consulta por expediente (Historial de Acuerdos)</strong></a> — busca todos los acuerdos históricos de un solo expediente.<br />
+                • <a href="http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/ListaDeAcuerdos" target="_blank" rel="noopener"><strong>Lista de Acuerdos por fecha</strong></a> — consulta las publicaciones de un día específico.<br />
+                <span class="subtext">Nota: no entres a "Consulta Autos y Resoluciones" (pide cuenta de abogado); las <strong>Listas de Acuerdos</strong> son 100% públicas.</span>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <strong>Llena los 4 filtros exactos y busca</strong><br />
+                • <strong>Área:</strong> selecciona el juzgado del PDF (ej. <code>JUZGADO TERCERO CIVIL</code>).<br />
+                • <strong>Materia:</strong> <code>CIVIL</code> (o <code>FAMILIAR</code> si es sucesión/divorcio).<br />
+                • <strong>Tipo de documento:</strong> <code>EXPEDIENTE</code>.<br />
+                • <strong>Consecutivo:</strong> escribe el número con diagonal, ej. <code>1182/2022</code> (o con ceros si aplica, ej. <code>0586/2024</code>) y haz clic en <strong>Buscar</strong>.
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">4</span>
+              <div>
+                <strong>Cómo interpretar el acuerdo posterior a la fecha de subasta</strong><br />
+                • <strong style="color:#059669;">Sigue disponible / NO se vendió:</strong> dice <em>"NO ES POSIBLE REMATAR"</em>, <em>"NO SE ENCUENTRA DEBIDAMENTE PREPARADA"</em>, <em>"SE DIFIERE LA AUDIENCIA"</em> o <em>"SE DECLARA DESIERTA"</em>.<br />
+                • <strong style="color:#2563eb;">Nueva fecha próxima (o con rebaja):</strong> dice <em>"SE SEÑALAN LAS ... HORAS DEL DÍA ... PARA EL REMATE EN SEGUNDA / TERCERA ALMONEDA"</em> (ojo: suele publicarse aquí 2–4 semanas antes de aparecer en el Periódico Oficial).<br />
+                • <strong style="color:#dc2626;">Ya se vendió / adjudicó:</strong> dice <em>"SE APRUEBA EL REMATE"</em>, <em>"SE FINCA EL REMATE"</em> o <em>"SE ADJUDICA AL ACTOR / POSTOR"</em>.<br />
+                • <strong style="color:#d97706;">Detenida:</strong> dice <em>"SE SUSPENDE"</em>, <em>"CONVENIO"</em>, <em>"PAGO"</em> o <em>"AMPARO"</em>.
+              </div>
+            </li>
+          </ol>
+          <div class="warn-box">
+            <strong>Otros tribunales:</strong> Los remates de <strong>Juntas Locales de Conciliación y Arbitraje</strong> (laborales), del <strong>Tribunal Unitario Agrario (Distrito 1)</strong> o de <strong>exhortos de otros estados</strong> no aparecen en el portal civil MAJAT de Aguascalientes; para esos casos el estatus se consulta directamente en la junta/tribunal correspondiente o en el boletín judicial del estado exhortante.
+          </div>
+        </div>
+
+        <!-- Panel 4 -->
         <div class="mpanel" id="panel-tips">
           <ol class="step-list">
             <li class="step-item">
