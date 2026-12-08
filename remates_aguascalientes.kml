@@ -2,55 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>Remates Judiciales — Periódico Oficial de Aguascalientes (2026)</name>
-    <Folder><name>1. Aguascalientes — Futuras y No Compradas (34)</name>
-      <Placemark><name>$1.07M — Casa habitación (Futura — 1ª Alm.)</name><description>Valuación original: $1,605,000 MXN (Calculado (base 2/3))
-Postura legal: $1,070,000 MXN (-33.3%)
-Subasta: 02/12/2026 12:00
-Estatus: Futura — 1ª Alm.
-Dirección: Calle Paseo del Mezquite #216, Cond. Paso de Argenta, Jesús María, Ags.
-Superficie: 129.30 m² | Adeudo: Predial: $15,818.76
-Fuente: POE_2026-11-09_Num45_Sec2_ID10957.pdf (p. 10-11)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Paseo+del+Mezquite+216%2C+Paso+de+Argenta%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.28998,21.98893,0</coordinates></Point></Placemark>
-      <Placemark><name>$1.08M — Casa / Lote urbano (Futura — 1ª Alm.)</name><description>Valuación original: $1,624,140 MXN (Calculado (base 2/3))
-Postura legal: $1,082,760 MXN (-33.3%)
-Subasta: 02/12/2026 12:00
-Estatus: Futura — 1ª Alm.
-Dirección: Calle Fotógrafos, Lote 12, Mza. 17, Fracc. Periodistas, Aguascalientes, Ags.
-Superficie: 90.00 m² | Adeudo: Fiscal: $561.00
-Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 11)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Fot%C3%B3grafos%2C+Fraccionamiento+Periodistas%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.24998,21.85423,0</coordinates></Point></Placemark>
-      <Placemark><name>$1.27M — Casa / Inmueble (Futura — 1ª Alm.)</name><description>Valuación original: $1,900,000 MXN (Calculado (base 2/3))
-Postura legal: $1,266,667 MXN (-33.3%)
-Subasta: 02/12/2026 13:00
-Estatus: Futura — 1ª Alm.
-Dirección: Calle Soria #134, Fracc. España, Aguascalientes, Ags.
-Superficie: 200.00 m² | Adeudo: Predial: $9,084.00
-Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 9)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Soria+134%2C+Fraccionamiento+Espa%C3%B1a%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.31268,21.86756,0</coordinates></Point></Placemark>
-      <Placemark><name>$2.53M — Casa en condominio (Futura + 2ª Alm. (-10%))</name><description>Valuación original: $4,223,457 MXN (Calculado (2/3 -10%))
-Postura legal: $2,534,074 MXN (-40.0%)
-Subasta: 02/12/2026 13:00
-Estatus: Futura + 2ª Alm. (-10%)
-Dirección: Calle Arroyo Arrete #60 (Predio 10, Mza. D), Cond. Tres Arroyos, Jesús María, Ags.
-Superficie: 200.00 m² | Adeudo: Fiscal: $7,657.75 · Acreedor: Cond. Tres Arroyos A.C.
-Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 6)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Arroyo+Arrete+60%2C+Condominio+Tres+Arroyos%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.34402,21.93149,0</coordinates></Point></Placemark>
-      <Placemark><name>$1.16M — Casa habitación (Futura + 2ª Alm. (-10%))</name><description>Valuación original: $1,939,000 MXN (Calculado (2/3 -10%))
-Postura legal: $1,163,400 MXN (-40.0%)
-Subasta: 03/12/2026 11:00
-Estatus: Futura + 2ª Alm. (-10%)
-Dirección: Calle El Tildio #404, Fracc. Las Cumbres, Aguascalientes, Ags.
-Superficie: 90.00 m² | Adeudo: Fiscal: $5,030.00
-Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 7-8)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+El+Tildio+404%2C+Las+Cumbres%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.261,21.91118,0</coordinates></Point></Placemark>
-      <Placemark><name>$903K — Casa / Derechos (Futura — 1ª Alm.)</name><description>Valuación original: $1,354,798 MXN (Calculado (base 2/3))
-Postura legal: $903,199 MXN (-33.3%)
-Subasta: 04/12/2026 09:00
-Estatus: Futura — 1ª Alm.
-Dirección: Calle Carlos Contreras #137, Fracc. José López Portillo, Aguascalientes, Ags.
-Superficie: 120.00 m² | Adeudo: Predial: $19,134.00
-Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 5-6)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Carlos+Contreras+137%2C+Fraccionamiento+Jos%C3%A9+L%C3%B3pez+Portillo%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.32131,21.85364,0</coordinates></Point></Placemark>
+    <Folder><name>1. Aguascalientes — Futuras y No Compradas (32)</name>
       <Placemark><name>$1.32M — Parcela ejidal / Rústico (Futura + 3ª Alm. (-10%))</name><description>Valuación original: $2,206,388 MXN (Calculado (2/3 -10%))
 Postura legal: $1,323,833 MXN (-40.0%)
 Subasta: 08/12/2026 10:00
@@ -179,6 +131,14 @@ Dirección: Calle Ribier (Lote 7, Mza. 17), Fracc. Parras, Aguascalientes, Ags.
 Superficie: 140.00 m² | Adeudo: Fiscal: $8,083.00
 Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 5)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Ribier%2C+Fraccionamiento+Parras%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.27855,21.91135,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.77M — Casa / Lote urbano (particular) (Futura + Reprog. (100% avalúo))</name><description>Valuación original: $1,769,000 MXN (Explícito (100% avalúo))
+Postura legal: $1,769,000 MXN (-0.0%)
+Subasta: 18/01/2027 13:00
+Estatus: Futura + Reprog. (100% avalúo)
+Dirección: Av. Poliducto, Lote 52, Mza. 8, Fracc. Periodistas, Aguascalientes, Ags.
+Superficie: 90.00 m² (21.70 m² const.) | Adeudo: Predial: sin adeudo · Embargo preventivo: $82,073.24
+Fuente: POE_2026-12-07_Num49_Sec2_ID10978.pdf (p. 8)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Avenida+Poliducto%2C+Fraccionamiento+Periodistas%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.253,21.8555,0</coordinates></Point></Placemark>
       <Placemark><name>$1.65M — Casa / Inmueble (Futura — 1ª Alm.)</name><description>Valuación original: $1,650,000 MXN (Explícito (valor albacea))
 Postura legal: $1,650,000 MXN (-0.0%)
 Subasta: 19/01/2027 10:30
@@ -235,6 +195,14 @@ Dirección: Paseo San Gerardo #216 Int. 12 (Cond. 92, Predio 12, Mza. 14, Lote 1
 Superficie: 140.08 m² | Adeudo: Fiscal: $39,751.00 · Acreedor: FOVISSSTE
 Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 12)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Paseo+San+Gerardo+216%2C+San+Gerardo%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.29456,21.80539,0</coordinates></Point></Placemark>
+      <Placemark><name>$423K — Casa / Condominio (particular) (Futura — 1ª Alm.)</name><description>Valuación original: $634,860 MXN (Calculado (base 2/3))
+Postura legal: $423,240 MXN (-33.3%)
+Subasta: 15/02/2027 09:00
+Estatus: Futura — 1ª Alm.
+Dirección: Calle Privada Villa Plata #340 Int. 17, Fracc. Villalta, Aguascalientes, Ags.
+Superficie: No especificada | Adeudo: No especificado
+Fuente: POE_2026-12-07_Num49_Sec2_ID10978.pdf (p. 11)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Privada+Villa+Plata+340%2C+Fraccionamiento+Villalta%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.24295,21.8543,0</coordinates></Point></Placemark>
       <Placemark><name>$4.28M — Parcelas ejidales (7) (Futura + 2ª Alm.)</name><description>Valuación original: $4,283,466 MXN (Explícito (avalúo))
 Postura legal: $4,283,466 MXN (-0.0%)
 Subasta: 18/02/2027 10:30
@@ -243,6 +211,22 @@ Dirección: Parcelas 150, 73, 158, 42, 60, 105, 91, Ejido El Refugio, Cosío, Ag
 Superficie: 7 parcelas | Adeudo: Valor avalúo
 Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 46)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Ejido+El+Refugio%2C+Cos%C3%ADo%2C+Aguascalientes</description><Point><coordinates>-102.25764,22.34671,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.16M — Casa habitación (No comprada → 2ª Alm. (pasada))</name><description>Valuación original: $1,939,000 MXN (Calculado (2/3 -10%))
+Postura legal: $1,163,400 MXN (-40.0%)
+Subasta: 03/12/2026 11:00
+Estatus: No comprada → 2ª Alm. (pasada)
+Dirección: Calle El Tildio #404, Fracc. Las Cumbres, Aguascalientes, Ags.
+Superficie: 90.00 m² | Adeudo: Fiscal: $5,030.00
+Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 7-8)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+El+Tildio+404%2C+Las+Cumbres%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.261,21.91118,0</coordinates></Point></Placemark>
+      <Placemark><name>$2.53M — Casa en condominio (No comprada → 2ª Alm. (pasada))</name><description>Valuación original: $4,223,457 MXN (Calculado (2/3 -10%))
+Postura legal: $2,534,074 MXN (-40.0%)
+Subasta: 02/12/2026 13:00
+Estatus: No comprada → 2ª Alm. (pasada)
+Dirección: Calle Arroyo Arrete #60 (Predio 10, Mza. D), Cond. Tres Arroyos, Jesús María, Ags.
+Superficie: 200.00 m² | Adeudo: Fiscal: $7,657.75 · Acreedor: Cond. Tres Arroyos A.C.
+Fuente: POE_2026-11-30_Num48_Sec2_ID10972.pdf (p. 6)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Arroyo+Arrete+60%2C+Condominio+Tres+Arroyos%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.34402,21.93149,0</coordinates></Point></Placemark>
       <Placemark><name>$1.22M — Casa habitación (No comprada → 2ª Alm. (pasada))</name><description>Valuación original: $2,031,584 MXN (Calculado (2/3 -10%))
 Postura legal: $1,218,950 MXN (-40.0%)
 Subasta: 26/11/2026 10:00
@@ -276,7 +260,55 @@ Superficie: 90.00 m² | Adeudo: Fiscal: $9,841.00
 Fuente: POE_2026-10-12_Num41_Sec2_ID10937.pdf (p. 7)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Con%C3%ADferas+143%2C+Fraccionamiento+Santa+Regina%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.26016,21.92515,0</coordinates></Point></Placemark>
     </Folder>
-    <Folder><name>2. Aguascalientes — Recientes Nov 2026 por verificar (16)</name>
+    <Folder><name>2. Aguascalientes — Recientes Nov–Dic 2026 por verificar (19)</name>
+      <Placemark><name>$903K — Casa / Derechos (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,354,798 MXN (Calculado (base 2/3))
+Postura legal: $903,199 MXN (-33.3%)
+Subasta: 04/12/2026 09:00
+Estatus: 1ª Alm. reciente (verificar si desierta)
+Dirección: Calle Carlos Contreras #137, Fracc. José López Portillo, Aguascalientes, Ags.
+Superficie: 120.00 m² | Adeudo: Predial: $19,134.00
+Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 5-6)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Carlos+Contreras+137%2C+Fraccionamiento+Jos%C3%A9+L%C3%B3pez+Portillo%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.32131,21.85364,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.27M — Casa / Inmueble (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,900,000 MXN (Calculado (base 2/3))
+Postura legal: $1,266,667 MXN (-33.3%)
+Subasta: 02/12/2026 13:00
+Estatus: 1ª Alm. reciente (verificar si desierta)
+Dirección: Calle Soria #134, Fracc. España, Aguascalientes, Ags.
+Superficie: 200.00 m² | Adeudo: Predial: $9,084.00
+Fuente: POE_2026-11-23_Num47_Sec2_ID10968.pdf (p. 9)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Soria+134%2C+Fraccionamiento+Espa%C3%B1a%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.31268,21.86756,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.07M — Casa habitación (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,605,000 MXN (Calculado (base 2/3))
+Postura legal: $1,070,000 MXN (-33.3%)
+Subasta: 02/12/2026 12:00
+Estatus: 1ª Alm. reciente (verificar si desierta)
+Dirección: Calle Paseo del Mezquite #216, Cond. Paso de Argenta, Jesús María, Ags.
+Superficie: 129.30 m² | Adeudo: Predial: $15,818.76
+Fuente: POE_2026-11-09_Num45_Sec2_ID10957.pdf (p. 10-11)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Paseo+del+Mezquite+216%2C+Paso+de+Argenta%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.28998,21.98893,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.08M — Casa / Lote urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,624,140 MXN (Calculado (base 2/3))
+Postura legal: $1,082,760 MXN (-33.3%)
+Subasta: 02/12/2026 12:00
+Estatus: 1ª Alm. reciente (verificar si desierta)
+Dirección: Calle Fotógrafos, Lote 12, Mza. 17, Fracc. Periodistas, Aguascalientes, Ags.
+Superficie: 90.00 m² | Adeudo: Fiscal: $561.00
+Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 11)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Fot%C3%B3grafos%2C+Fraccionamiento+Periodistas%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.24998,21.85423,0</coordinates></Point></Placemark>
+      <Placemark><name>$330K — Terreno / Lote urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $495,000 MXN (Calculado (base 2/3))
+Postura legal: $330,000 MXN (-33.3%)
+Subasta: 25/11/2026 13:00
+Estatus: 1ª Alm. reciente (verificar si desierta)
+Dirección: Calle Cerrada del Portalejo, Lote 16, Mza. 3, Fracc. Los Portales, Jesús María, Ags.
+Superficie: 260.00 m² | Adeudo: Fiscal: $112,949.94
+Fuente: POE_2026-11-09_Num45_Sec2_ID10957.pdf (p. 12)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Cerrada+del+Portalejo%2C+Fraccionamiento+Los+Portales%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.34267,21.95318,0</coordinates></Point></Placemark>
+      <Placemark><name>$1.29M — Casa / Lote urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,941,600 MXN (Calculado (base 2/3))
+Postura legal: $1,294,400 MXN (-33.3%)
+Subasta: 25/11/2026 11:00
+Estatus: 1ª Alm. reciente (verificar si desierta)
+Dirección: Entre Calle Sierra Tarahumara y Av. Siglo XXI, Lote 20, Mza. 24, Ex-Ejido Cumbres II, Aguascalientes, Ags.
+Superficie: 176.00 m² | Adeudo: Fiscal: $5,116.00
+Fuente: POE_2026-10-19_Num42_Sec2_ID10942.pdf (p. 10)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Sierra+Tarahumara+y+Siglo+XXI%2C+Las+Cumbres+II%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.25915,21.91148,0</coordinates></Point></Placemark>
       <Placemark><name>$1.73M — Casa habitación (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $2,589,579 MXN (Calculado (base 2/3))
 Postura legal: $1,726,386 MXN (-33.3%)
 Subasta: 25/11/2026 09:00
@@ -293,22 +325,6 @@ Dirección: Calle Olivo #434, Lote 18, Mza. 10B, Fracc. Paso Blanco, Jesús Mar�
 Superficie: 103.56 m² | Adeudo: Fiscal: $500.73
 Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 7-8)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Olivo+434%2C+Fraccionamiento+Paso+Blanco%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.30215,21.96214,0</coordinates></Point></Placemark>
-      <Placemark><name>$1.29M — Casa / Lote urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,941,600 MXN (Calculado (base 2/3))
-Postura legal: $1,294,400 MXN (-33.3%)
-Subasta: 25/11/2026 11:00
-Estatus: 1ª Alm. reciente (verificar si desierta)
-Dirección: Entre Calle Sierra Tarahumara y Av. Siglo XXI, Lote 20, Mza. 24, Ex-Ejido Cumbres II, Aguascalientes, Ags.
-Superficie: 176.00 m² | Adeudo: Fiscal: $5,116.00
-Fuente: POE_2026-10-19_Num42_Sec2_ID10942.pdf (p. 10)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Sierra+Tarahumara+y+Siglo+XXI%2C+Las+Cumbres+II%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.25915,21.91148,0</coordinates></Point></Placemark>
-      <Placemark><name>$330K — Terreno / Lote urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $495,000 MXN (Calculado (base 2/3))
-Postura legal: $330,000 MXN (-33.3%)
-Subasta: 25/11/2026 13:00
-Estatus: 1ª Alm. reciente (verificar si desierta)
-Dirección: Calle Cerrada del Portalejo, Lote 16, Mza. 3, Fracc. Los Portales, Jesús María, Ags.
-Superficie: 260.00 m² | Adeudo: Fiscal: $112,949.94
-Fuente: POE_2026-11-09_Num45_Sec2_ID10957.pdf (p. 12)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Cerrada+del+Portalejo%2C+Fraccionamiento+Los+Portales%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.34267,21.95318,0</coordinates></Point></Placemark>
       <Placemark><name>$1.67M — Casa en condominio (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $2,511,000 MXN (Calculado (base 2/3))
 Postura legal: $1,674,000 MXN (-33.3%)
 Subasta: 24/11/2026 11:00
@@ -333,14 +349,6 @@ Dirección: Calle Roble #608, Lote 4, Mza. 7, Fracc. Arboledas, Aguascalientes, 
 Superficie: 255.00 m² | Adeudo: Fiscal: $21,241.00
 Fuente: POE_2026-10-26_Num43_Sec2_ID10948.pdf (p. 7-8)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Roble+608%2C+Fraccionamiento+Arboledas%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.3035,21.9065,0</coordinates></Point></Placemark>
-      <Placemark><name>$2.32M — Departamento (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $3,481,000 MXN (Explícito (pericial))
-Postura legal: $2,320,667 MXN (-33.3%)
-Subasta: 18/11/2026 09:30
-Estatus: 1ª Alm. reciente (verificar si desierta)
-Dirección: Av. Arroyo del Molino #301, Torre Sur PB, Cond. Green Towers, Jesús María, Ags.
-Superficie: 148.52 m² excl. | Adeudo: No reportado
-Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 3)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Green+Towers%2C+Avenida+Arroyo+del+Molino+301%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.32072,21.93654,0</coordinates></Point></Placemark>
       <Placemark><name>$680K — Casa en condominio (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,019,475 MXN (Calculado (base 2/3))
 Postura legal: $679,650 MXN (-33.3%)
 Subasta: 18/11/2026 11:00
@@ -349,22 +357,14 @@ Dirección: Calle Carrancistas #203-17, Cond. Benedetto, Jardines de Montebello 
 Superficie: 67.50 m² | Adeudo: No reportado
 Fuente: POE_2026-10-19_Num42_Sec2_ID10942.pdf (p. 10-11)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Carrancistas+203%2C+Jardines+de+Montebello%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.27075,21.93514,0</coordinates></Point></Placemark>
-      <Placemark><name>$1.18M — Casa / Lote urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,769,000 MXN (Calculado (base 2/3))
-Postura legal: $1,179,333 MXN (-33.3%)
-Subasta: 13/11/2026 13:00
+      <Placemark><name>$2.32M — Departamento (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $3,481,000 MXN (Explícito (pericial))
+Postura legal: $2,320,667 MXN (-33.3%)
+Subasta: 18/11/2026 09:30
 Estatus: 1ª Alm. reciente (verificar si desierta)
-Dirección: Av. Poliducto, Lote 52, Mza. 8, Fracc. Periodistas, Aguascalientes, Ags.
-Superficie: 90.00 m² | Adeudo: No reportado
-Fuente: POE_2026-10-19_Num42_Sec2_ID10942.pdf (p. 14)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Avenida+Poliducto%2C+Fraccionamiento+Periodistas%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.253,21.8555,0</coordinates></Point></Placemark>
-      <Placemark><name>$700K — Casa / Solar urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,050,000 MXN (Calculado (base 2/3))
-Postura legal: $700,000 MXN (-33.3%)
-Subasta: 11/11/2026 12:00
-Estatus: 1ª Alm. reciente (verificar si desierta)
-Dirección: Calle Marco Antonio Barberena Ruiz #506 Sur, Col. Soledad de Arriba (Guadalupito), Cosío, Ags.
-Superficie: 207.89 m² | Adeudo: No reportado
-Fuente: POE_2026-10-26_Num43_Sec2_ID10948.pdf (p. 6)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Marco+Antonio+Barberena+Ruiz+506%2C+Soledad+de+Arriba%2C+Cos%C3%ADo%2C+Aguascalientes</description><Point><coordinates>-102.30751,22.43269,0</coordinates></Point></Placemark>
+Dirección: Av. Arroyo del Molino #301, Torre Sur PB, Cond. Green Towers, Jesús María, Ags.
+Superficie: 148.52 m² excl. | Adeudo: No reportado
+Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 3)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Green+Towers%2C+Avenida+Arroyo+del+Molino+301%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes</description><Point><coordinates>-102.32072,21.93654,0</coordinates></Point></Placemark>
       <Placemark><name>$507K — Casa en condominio (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $760,000 MXN (Calculado (base 2/3))
 Postura legal: $506,667 MXN (-33.3%)
 Subasta: 11/11/2026 13:00
@@ -373,6 +373,14 @@ Dirección: Calle Felipe II #139-A, Cond. Villas 139, Villas de Ntra. Sra. de la
 Superficie: 67.36 m² | Adeudo: No reportado
 Fuente: POE_2026-10-12_Num41_Sec2_ID10937.pdf (p. 6-7)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Felipe+II+139%2C+Villas+de+Nuestra+Se%C3%B1ora+de+la+Asunci%C3%B3n%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.26543,21.92978,0</coordinates></Point></Placemark>
+      <Placemark><name>$700K — Casa / Solar urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $1,050,000 MXN (Calculado (base 2/3))
+Postura legal: $700,000 MXN (-33.3%)
+Subasta: 11/11/2026 12:00
+Estatus: 1ª Alm. reciente (verificar si desierta)
+Dirección: Calle Marco Antonio Barberena Ruiz #506 Sur, Col. Soledad de Arriba (Guadalupito), Cosío, Ags.
+Superficie: 207.89 m² | Adeudo: No reportado
+Fuente: POE_2026-10-26_Num43_Sec2_ID10948.pdf (p. 6)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Marco+Antonio+Barberena+Ruiz+506%2C+Soledad+de+Arriba%2C+Cos%C3%ADo%2C+Aguascalientes</description><Point><coordinates>-102.30751,22.43269,0</coordinates></Point></Placemark>
       <Placemark><name>$1.57M — Casa / Lote urbano (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $2,360,000 MXN (Calculado (base 2/3))
 Postura legal: $1,573,333 MXN (-33.3%)
 Subasta: 05/11/2026 12:00
@@ -407,14 +415,6 @@ Fuente: POE_2026-10-26_Num43_Sec2_ID10948.pdf (p. 11)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Calle+Capricornio%2C+Fraccionamiento+Estrella%2C+Aguascalientes%2C+Ags.</description><Point><coordinates>-102.27896,21.90216,0</coordinates></Point></Placemark>
     </Folder>
     <Folder><name>3. Otros Estados publicados en POE Ags (4)</name>
-      <Placemark><name>$235K — Vivienda vertical (Futura — 1ª Alm.)</name><description>Valuación original: $353,000 MXN (Calculado (base 2/3))
-Postura legal: $235,333 MXN (-33.3%)
-Subasta: 01/12/2026 11:00
-Estatus: Futura — 1ª Alm.
-Dirección: Paseo de las Ceibas Sur, Edif. K, Int. 102 (PB), Cond. Ahuehuete, Fracc. Monte Ceibas, Estanzuela 1ª Sec., Villahermosa, Tabasco
-Superficie: 54.56 m² | Adeudo: Fiscal: $6,750.32
-Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 2)
-Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Paseo+de+las+Ceibas+Sur%2C+Fraccionamiento+Monte+Ceibas%2C+Estanzuela%2C+Villahermosa%2C+Tabasco</description><Point><coordinates>-92.91943,17.86919,0</coordinates></Point></Placemark>
       <Placemark><name>$233K — Vivienda vertical (Futura — 1ª Alm.)</name><description>Valuación original: $350,245 MXN (Calculado (base 2/3))
 Postura legal: $233,497 MXN (-33.3%)
 Subasta: 10/12/2026 11:00
@@ -423,6 +423,14 @@ Dirección: Paseo de las Ceibas Sur, Int. 101, Lote 14, Mza. 2, Cond. Ahuehuete,
 Superficie: 54.56 m² | Adeudo: Fiscal: $6,297.57
 Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 6)
 Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Paseo+de+las+Ceibas+Sur%2C+Fraccionamiento+Monte+Ceibas%2C+Estanzuela%2C+Villahermosa%2C+Tabasco</description><Point><coordinates>-92.91893,17.86969,0</coordinates></Point></Placemark>
+      <Placemark><name>$235K — Vivienda vertical (1ª Alm. reciente (verificar si desierta))</name><description>Valuación original: $353,000 MXN (Calculado (base 2/3))
+Postura legal: $235,333 MXN (-33.3%)
+Subasta: 01/12/2026 11:00
+Estatus: 1ª Alm. reciente (verificar si desierta)
+Dirección: Paseo de las Ceibas Sur, Edif. K, Int. 102 (PB), Cond. Ahuehuete, Fracc. Monte Ceibas, Estanzuela 1ª Sec., Villahermosa, Tabasco
+Superficie: 54.56 m² | Adeudo: Fiscal: $6,750.32
+Fuente: POE_2026-11-16_Num46_Sec2_ID10962.pdf (p. 2)
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=Paseo+de+las+Ceibas+Sur%2C+Fraccionamiento+Monte+Ceibas%2C+Estanzuela%2C+Villahermosa%2C+Tabasco</description><Point><coordinates>-92.91943,17.86919,0</coordinates></Point></Placemark>
       <Placemark><name>$835K — Predio rústico (16.66%) (No comprada → rebaja -10% (pasada))</name><description>Valuación original: $1,391,776 MXN (Calculado (2/3 -10%))
 Postura legal: $835,066 MXN (-40.0%)
 Subasta: 06/11/2026 13:00
