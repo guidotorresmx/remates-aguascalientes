@@ -10,6 +10,7 @@ Sitio web estático con mapa interactivo (marcadores de precio) y tabla sincroni
 - `periodicos/`: 14 ejemplares originales en PDF del Periódico Oficial del Estado de Aguascalientes (del 31 de agosto al 7 de diciembre de 2026), subrayados por código de colores sobre cada edicto de remate (lila: juzgado/expediente; amarillo: fecha/almoneda; azul: dirección/superficie; verde: postura/avalúo; coral: adeudos fiscales y acreedores).
 - `remates_todos_aguascalientes.csv`: tabla completa (incluyendo valuación original y porcentaje de descuento) en formato CSV compatible con Excel.
 - `remates_aguascalientes.kml`: archivo KML con los 55 inmuebles organizados en 3 carpetas para importar en Google My Maps o Google Earth.
+- `AGENTS.md` y `scripts/`: guía operativa completa y scripts reutilizables (`fetch_poe.py`, `highlight_pdf.py`, `rebuild_outputs.py`) para que cualquier agente o desarrollador actualice el sitio con las nuevas ediciones del POE.
 
 ## Guía resumida para participar (CPC Aguascalientes)
 1. **Revisión previa:** verifica el PDF del edicto, visita el inmueble por fuera y consulta en el juzgado el certificado de gravámenes, adeudos fiscales y estado de ocupación.
