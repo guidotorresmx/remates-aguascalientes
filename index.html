@@ -21,6 +21,11 @@
       --c-rustico: #d97706;
       --c-industrial: #7c3aed;
       --c-reciente: #64748b;
+      --c-banco: #2563eb;
+      --c-sofom: #7c3aed;
+      --c-particular: #d97706;
+      --c-familiar: #0d9488;
+      --c-laboral: #dc2626;
       --row-selected: rgba(37, 99, 235, 0.14);
       --row-hover: rgba(37, 99, 235, 0.07);
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
@@ -240,6 +245,12 @@
     .pin-rustico { background: var(--c-rustico); }
     .pin-industrial { background: var(--c-industrial); }
     .pin-reciente { background: var(--c-reciente); }
+    .pin-banco { background: var(--c-banco); }
+    .pin-sofom { background: var(--c-sofom); }
+    .pin-particular { background: var(--c-particular); }
+    .pin-familiar { background: var(--c-familiar); }
+    .pin-laboral { background: var(--c-laboral); }
+    .pop-cred-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
 
     .pop-box { min-width: 245px; font-family: system-ui, sans-serif; color: #0f172a; }
     .pop-title { font-weight: 700; font-size: 13.5px; margin-bottom: 3px; }
@@ -392,6 +403,14 @@
     </div>
     <div class="controls">
       <input type="search" id="searchInput" placeholder="Buscar calle, fracc. o municipio..." />
+      <select id="acreedorFilter">
+        <option value="all">Acreedor: Todos</option>
+        <option value="banco">🔵 Banco</option>
+        <option value="sofom">🟣 SOFOM / Cesión</option>
+        <option value="particular">🟠 Particular</option>
+        <option value="familiar">🟢 Familiar / Sucesión</option>
+        <option value="laboral">🔴 Laboral / Agrario</option>
+      </select>
       <select id="maxPrice">
         <option value="0">Cualquier postura</option>
         <option value="500000">Hasta $500K</option>
@@ -413,11 +432,11 @@
       <div id="map"></div>
       <div class="map-subbar">
         <div class="legend-inline">
-          <span><span class="dot" style="background:var(--c-futura)"></span>Casa 1ª Alm.</span>
-          <span><span class="dot" style="background:var(--c-remanente)"></span>Casa 2ª/3ª/Reprog.</span>
-          <span><span class="dot" style="background:var(--c-rustico)"></span>Parcela / Terreno</span>
-          <span><span class="dot" style="background:var(--c-industrial)"></span>Industrial</span>
-          <span><span class="dot" style="background:var(--c-reciente)"></span>Reciente Nov–Dic 2026</span>
+          <span title="Bancos y fideicomisos bancarios"><span class="dot" style="background:var(--c-banco)"></span>Banco</span>
+          <span title="SOFOMes, financieras y cesionarios de cartera"><span class="dot" style="background:var(--c-sofom)"></span>SOFOM / Cesión</span>
+          <span title="Remates civiles o hipotecarios entre particulares"><span class="dot" style="background:var(--c-particular)"></span>Particular</span>
+          <span title="Divorcios y sucesiones familiares"><span class="dot" style="background:var(--c-familiar)"></span>Familiar / Sucesión</span>
+          <span title="Juntas de Conciliación y Arbitraje o Tribunal Agrario"><span class="dot" style="background:var(--c-laboral)"></span>Laboral / Agrario</span>
         </div>
         <span id="mapCounter">32 pines</span>
       </div>
@@ -710,6 +729,7 @@
     let state = {
       sec: 'sec1',
       cat: 'all',
+      acreedor: 'all',
       q: '',
       maxPrice: 0,
       sort: 'default',
@@ -718,12 +738,16 @@
     };
     let markerById = {};
 
+    const ACREEDOR_COLORS = {
+      banco: { cls: 'pin-banco', bg: 'var(--c-banco)', hex: '#2563eb' },
+      sofom: { cls: 'pin-sofom', bg: 'var(--c-sofom)', hex: '#7c3aed' },
+      particular: { cls: 'pin-particular', bg: 'var(--c-particular)', hex: '#d97706' },
+      familiar: { cls: 'pin-familiar', bg: 'var(--c-familiar)', hex: '#0d9488' },
+      laboral: { cls: 'pin-laboral', bg: 'var(--c-laboral)', hex: '#dc2626' }
+    };
+
     function colorMeta(p) {
-      if (p.cat === 'industrial') return { cls: 'pin-industrial', bg: 'var(--c-industrial)' };
-      if (p.cat === 'rustico') return { cls: 'pin-rustico', bg: 'var(--c-rustico)' };
-      if (p.st === 'reciente') return { cls: 'pin-reciente', bg: 'var(--c-reciente)' };
-      if (p.st === 'remanente') return { cls: 'pin-remanente', bg: 'var(--c-remanente)' };
-      return { cls: 'pin-futura', bg: 'var(--c-futura)' };
+      return ACREEDOR_COLORS[p.acreedor_tipo] || ACREEDOR_COLORS.particular;
     }
 
     function getFiltered() {
@@ -732,9 +756,10 @@
         if (state.sec !== 'all' && p.sec !== state.sec) return false;
         if (state.cat === 'remanente' && p.st !== 'remanente') return false;
         if (state.cat !== 'all' && state.cat !== 'remanente' && p.cat !== state.cat) return false;
+        if (state.acreedor !== 'all' && p.acreedor_tipo !== state.acreedor) return false;
         if (state.maxPrice > 0 && p.precio > state.maxPrice) return false;
         if (qNorm) {
-          const hay = `${p.dir} ${p.tipo} ${p.estatus} ${p.fecha}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const hay = `${p.dir} ${p.tipo} ${p.estatus} ${p.fecha} ${p.acreedor_lbl || ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
           if (!hay.includes(qNorm)) return false;
         }
         return true;
@@ -750,11 +775,13 @@
         ? `<a class="pop-btn ext" href="periodicos/${p.poe_prev}#page=${p.poe_prev_pag.split('-')[0]}" target="_blank" rel="noopener">1ª Alm. PDF</a>`
         : '';
       const discText = p.descuento_pct > 0 ? ` <strong>(-${p.descuento_pct}%)</strong>` : '';
+      const cm = colorMeta(p);
       return `
         <div class="pop-box">
           <div class="pop-title">${p.tipo}</div>
           <div class="pop-price">${p.precio_str} MXN${discText}</div>
           <div class="pop-aval">Valuación original: <strong>${p.avaluo_str} MXN</strong> <em>(${p.avaluo_nota})</em></div>
+          <div class="pop-row"><strong>Tipo de acreedor:</strong> <span class="pop-cred-dot" style="background:${cm.hex}"></span>${p.acreedor_lbl || 'Particular'}</div>
           <div class="pop-row"><strong>Estatus:</strong> ${p.estatus}</div>
           <div class="pop-row"><strong>Subasta:</strong> ${p.fecha}</div>
           <div class="pop-row"><strong>Dirección:</strong> ${p.dir}</div>
@@ -990,6 +1017,10 @@
 
     document.getElementById('searchInput').addEventListener('input', e => {
       state.q = e.target.value;
+      render(false);
+    });
+    document.getElementById('acreedorFilter').addEventListener('change', e => {
+      state.acreedor = e.target.value;
       render(false);
     });
     document.getElementById('maxPrice').addEventListener('change', e => {

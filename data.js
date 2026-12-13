@@ -28,7 +28,9 @@ window.REMATES_DATA = [
     "avaluo": 2206388.17,
     "avaluo_str": "$2,206,388",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 2,
@@ -57,7 +59,9 @@ window.REMATES_DATA = [
     "avaluo": 1152844.99,
     "avaluo_str": "$1,152,845",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 3,
@@ -86,7 +90,9 @@ window.REMATES_DATA = [
     "avaluo": 554693.09,
     "avaluo_str": "$554,693",
     "avaluo_nota": "Explícito (100% avalúo)",
-    "descuento_pct": 0.0
+    "descuento_pct": 0.0,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "sec": "sec1",
@@ -115,7 +121,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$352,665",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 4
+    "id": 4,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 5,
@@ -144,7 +152,9 @@ window.REMATES_DATA = [
     "avaluo": 1703313.0,
     "avaluo_str": "$1,703,313",
     "avaluo_nota": "Explícito (pericial)",
-    "descuento_pct": 46.7
+    "descuento_pct": 46.7,
+    "acreedor_tipo": "laboral",
+    "acreedor_lbl": "Laboral / Agrario"
   },
   {
     "id": 6,
@@ -173,7 +183,9 @@ window.REMATES_DATA = [
     "avaluo": 3515000.0,
     "avaluo_str": "$3,515,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 7,
@@ -202,7 +214,9 @@ window.REMATES_DATA = [
     "avaluo": 1700000.0,
     "avaluo_str": "$1,700,000",
     "avaluo_nota": "Explícito (pericial)",
-    "descuento_pct": 64.4
+    "descuento_pct": 64.4,
+    "acreedor_tipo": "laboral",
+    "acreedor_lbl": "Laboral / Agrario"
   },
   {
     "id": 8,
@@ -231,7 +245,9 @@ window.REMATES_DATA = [
     "avaluo": 10405300.0,
     "avaluo_str": "$10,405,300",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   },
   {
     "id": 9,
@@ -260,7 +276,9 @@ window.REMATES_DATA = [
     "avaluo": 12280000.0,
     "avaluo_str": "$12,280,000",
     "avaluo_nota": "Explícito (avalúo)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "laboral",
+    "acreedor_lbl": "Laboral / Agrario"
   },
   {
     "sec": "sec1",
@@ -289,7 +307,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,686,178",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 10
+    "id": 10,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 11,
@@ -318,7 +338,9 @@ window.REMATES_DATA = [
     "avaluo": 2745900.0,
     "avaluo_str": "$2,745,900",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   },
   {
     "id": 12,
@@ -347,7 +369,9 @@ window.REMATES_DATA = [
     "avaluo": 2502999.99,
     "avaluo_str": "$2,503,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   },
   {
     "id": 13,
@@ -376,7 +400,9 @@ window.REMATES_DATA = [
     "avaluo": 5625000.0,
     "avaluo_str": "$5,625,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "sec": "sec1",
@@ -405,7 +431,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$2,060,000",
     "avaluo_nota": "Explícito (valor albacea)",
     "descuento_pct": 0.0,
-    "id": 14
+    "id": 14,
+    "acreedor_tipo": "familiar",
+    "acreedor_lbl": "Familiar / Sucesión"
   },
   {
     "id": 15,
@@ -434,7 +462,9 @@ window.REMATES_DATA = [
     "avaluo": 622999.99,
     "avaluo_str": "$623,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "sec": "sec1",
@@ -463,7 +493,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$2,674,955",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 16
+    "id": 16,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "sec": "sec1",
@@ -492,7 +524,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,769,000",
     "avaluo_nota": "Explícito (100% avalúo)",
     "descuento_pct": 0.0,
-    "id": 17
+    "id": 17,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 18,
@@ -521,7 +555,9 @@ window.REMATES_DATA = [
     "avaluo": 1650000.0,
     "avaluo_str": "$1,650,000",
     "avaluo_nota": "Explícito (valor albacea)",
-    "descuento_pct": 0.0
+    "descuento_pct": 0.0,
+    "acreedor_tipo": "familiar",
+    "acreedor_lbl": "Familiar / Sucesión"
   },
   {
     "sec": "sec1",
@@ -550,7 +586,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,703,612",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 19
+    "id": 19,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "sec": "sec1",
@@ -579,7 +617,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$2,420,000",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 20
+    "id": 20,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 21,
@@ -608,7 +648,9 @@ window.REMATES_DATA = [
     "avaluo": 972064.8,
     "avaluo_str": "$972,065",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "sec": "sec1",
@@ -637,7 +679,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,400,000",
     "avaluo_nota": "Explícito (100% avalúo)",
     "descuento_pct": 0.0,
-    "id": 22
+    "id": 22,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 23,
@@ -666,7 +710,9 @@ window.REMATES_DATA = [
     "avaluo": 1990000.0,
     "avaluo_str": "$1,990,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "sec": "sec1",
@@ -695,7 +741,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,537,000",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 24
+    "id": 24,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "sec": "sec1",
@@ -724,7 +772,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$634,860",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 25
+    "id": 25,
+    "acreedor_tipo": "familiar",
+    "acreedor_lbl": "Familiar / Sucesión"
   },
   {
     "id": 26,
@@ -753,7 +803,9 @@ window.REMATES_DATA = [
     "avaluo": 4283466.0,
     "avaluo_str": "$4,283,466",
     "avaluo_nota": "Explícito (avalúo)",
-    "descuento_pct": 0.0
+    "descuento_pct": 0.0,
+    "acreedor_tipo": "laboral",
+    "acreedor_lbl": "Laboral / Agrario"
   },
   {
     "id": 27,
@@ -782,7 +834,9 @@ window.REMATES_DATA = [
     "avaluo": 1939000.02,
     "avaluo_str": "$1,939,000",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "sec": "sec1",
@@ -811,7 +865,9 @@ window.REMATES_DATA = [
     "avaluo_str": "$4,223,457",
     "avaluo_nota": "Calculado (2/3 -10%)",
     "descuento_pct": 40.0,
-    "id": 28
+    "id": 28,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 29,
@@ -840,7 +896,9 @@ window.REMATES_DATA = [
     "avaluo": 2031584.12,
     "avaluo_str": "$2,031,584",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 30,
@@ -869,7 +927,9 @@ window.REMATES_DATA = [
     "avaluo": 400315.98,
     "avaluo_str": "$400,316",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 31,
@@ -898,7 +958,9 @@ window.REMATES_DATA = [
     "avaluo": 3567210.93,
     "avaluo_str": "$3,567,211",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 32,
@@ -927,7 +989,9 @@ window.REMATES_DATA = [
     "avaluo": 520000.02,
     "avaluo_str": "$520,000",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 33,
@@ -956,7 +1020,9 @@ window.REMATES_DATA = [
     "avaluo": 350245.14,
     "avaluo_str": "$350,245",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   },
   {
     "id": 34,
@@ -985,7 +1051,9 @@ window.REMATES_DATA = [
     "avaluo": 352999.99,
     "avaluo_str": "$353,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   },
   {
     "id": 35,
@@ -1014,7 +1082,9 @@ window.REMATES_DATA = [
     "avaluo": 1391776.38,
     "avaluo_str": "$1,391,776",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 36,
@@ -1043,7 +1113,9 @@ window.REMATES_DATA = [
     "avaluo": 864828.68,
     "avaluo_str": "$864,829",
     "avaluo_nota": "Calculado (2/3 -10%)",
-    "descuento_pct": 40.0
+    "descuento_pct": 40.0,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   },
   {
     "id": 37,
@@ -1072,7 +1144,9 @@ window.REMATES_DATA = [
     "avaluo": 1354797.99,
     "avaluo_str": "$1,354,798",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "familiar",
+    "acreedor_lbl": "Familiar / Sucesión"
   },
   {
     "id": 38,
@@ -1101,7 +1175,9 @@ window.REMATES_DATA = [
     "avaluo": 1899999.99,
     "avaluo_str": "$1,900,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 39,
@@ -1130,7 +1206,9 @@ window.REMATES_DATA = [
     "avaluo": 1605000.0,
     "avaluo_str": "$1,605,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 40,
@@ -1159,7 +1237,9 @@ window.REMATES_DATA = [
     "avaluo": 1624140.0,
     "avaluo_str": "$1,624,140",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 41,
@@ -1188,7 +1268,9 @@ window.REMATES_DATA = [
     "avaluo": 495000.0,
     "avaluo_str": "$495,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 42,
@@ -1217,7 +1299,9 @@ window.REMATES_DATA = [
     "avaluo": 1941600.0,
     "avaluo_str": "$1,941,600",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 43,
@@ -1246,7 +1330,9 @@ window.REMATES_DATA = [
     "avaluo": 2589579.42,
     "avaluo_str": "$2,589,579",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   },
   {
     "id": 44,
@@ -1275,7 +1361,9 @@ window.REMATES_DATA = [
     "avaluo": 1090000.01,
     "avaluo_str": "$1,090,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "familiar",
+    "acreedor_lbl": "Familiar / Sucesión"
   },
   {
     "id": 45,
@@ -1304,7 +1392,9 @@ window.REMATES_DATA = [
     "avaluo": 2511000.0,
     "avaluo_str": "$2,511,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   },
   {
     "id": 46,
@@ -1333,7 +1423,9 @@ window.REMATES_DATA = [
     "avaluo": 1842999.99,
     "avaluo_str": "$1,843,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 47,
@@ -1362,7 +1454,9 @@ window.REMATES_DATA = [
     "avaluo": 4358854.02,
     "avaluo_str": "$4,358,854",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 48,
@@ -1391,7 +1485,9 @@ window.REMATES_DATA = [
     "avaluo": 1019475.0,
     "avaluo_str": "$1,019,475",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 49,
@@ -1420,7 +1516,9 @@ window.REMATES_DATA = [
     "avaluo": 3481000.0,
     "avaluo_str": "$3,481,000",
     "avaluo_nota": "Explícito (pericial)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "laboral",
+    "acreedor_lbl": "Laboral / Agrario"
   },
   {
     "id": 50,
@@ -1449,7 +1547,9 @@ window.REMATES_DATA = [
     "avaluo": 759999.99,
     "avaluo_str": "$760,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular"
   },
   {
     "id": 51,
@@ -1478,7 +1578,9 @@ window.REMATES_DATA = [
     "avaluo": 1050000.0,
     "avaluo_str": "$1,050,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 52,
@@ -1507,7 +1609,9 @@ window.REMATES_DATA = [
     "avaluo": 2360000.0,
     "avaluo_str": "$2,360,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 53,
@@ -1536,7 +1640,9 @@ window.REMATES_DATA = [
     "avaluo": 20753859.99,
     "avaluo_str": "$20,753,860",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 54,
@@ -1565,7 +1671,9 @@ window.REMATES_DATA = [
     "avaluo": 811000.0,
     "avaluo_str": "$811,000",
     "avaluo_nota": "Explícito (avalúo)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "banco",
+    "acreedor_lbl": "Banco"
   },
   {
     "id": 55,
@@ -1594,6 +1702,8 @@ window.REMATES_DATA = [
     "avaluo": 1800000.0,
     "avaluo_str": "$1,800,000",
     "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "sofom",
+    "acreedor_lbl": "SOFOM / Cesión"
   }
 ];

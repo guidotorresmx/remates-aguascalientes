@@ -120,11 +120,19 @@ Cada objeto dentro del arreglo `window.REMATES_DATA = [...]` en `data.js` debe r
   "avaluo": 634860.0,
   "avaluo_str": "$634,860",
   "avaluo_nota": "Calculado (base 2/3)",
-  "descuento_pct": 33.3
+  "descuento_pct": 33.3,
+  "acreedor_tipo": "familiar",
+  "acreedor_lbl": "Familiar / Sucesión"
 }
 ```
 
 Valores permitidos:
+- `acreedor_tipo` (colorea los marcadores del mapa sin agregar columna de acreedor a la tabla):
+  - `"banco"` (`"Banco"`) — Bancos y fideicomisos bancarios (Banorte, BBVA, Scotiabank, Afirme, ABC Capital, SIFIA, etc.).
+  - `"sofom"` (`"SOFOM / Cesión"`) — SOFOMes, financieras y cesionarios de cartera bancaria/litigiosa.
+  - `"particular"` (`"Particular"`) — Remates civiles/hipotecarios entre particulares y disolución de copropiedad.
+  - `"familiar"` (`"Familiar / Sucesión"`) — Divorcios y sucesiones en juzgados familiares.
+  - `"laboral"` (`"Laboral / Agrario"`) — Juntas Locales de Conciliación y Arbitraje y Tribunal Unitario Agrario.
 - `sec`:
   - `"sec1"` — Inmuebles en Aguascalientes con subasta futura (`>= fecha de corte`) o confirmados no comprados (2ª/3ª almoneda o reprogramados).
   - `"sec3"` — Inmuebles en Aguascalientes con 1ª almoneda recién pasada (~últimos 30–35 días) pendientes de verificar si quedaron desiertos.

@@ -38,6 +38,7 @@ REQUIRED_FIELDS = [
     "short", "precio_str", "precio", "sup", "fiscal", "dir",
     "lat", "lon", "maps", "pdf", "pag", "first_pag", "poe_url",
     "avaluo", "avaluo_str", "avaluo_nota", "descuento_pct",
+    "acreedor_tipo", "acreedor_lbl",
 ]
 
 
@@ -53,6 +54,8 @@ def validate_props(props):
             errors.append(f"Item #{i}: cat inválida '{p.get('cat')}'")
         if p.get("st") not in ("futura", "remanente", "reciente"):
             errors.append(f"Item #{i}: st inválido '{p.get('st')}'")
+        if p.get("acreedor_tipo") not in ("banco", "sofom", "particular", "familiar", "laboral"):
+            errors.append(f"Item #{i}: acreedor_tipo inválido '{p.get('acreedor_tipo')}'")
         # Bounding box sanity check for Aguascalientes (sec1 & sec3)
         if p.get("sec") in ("sec1", "sec3"):
             lat, lon = float(p["lat"]), float(p["lon"])
