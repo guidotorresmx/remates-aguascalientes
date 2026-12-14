@@ -39,6 +39,7 @@ REQUIRED_FIELDS = [
     "lat", "lon", "maps", "pdf", "pag", "first_pag", "poe_url",
     "avaluo", "avaluo_str", "avaluo_nota", "descuento_pct",
     "acreedor_tipo", "acreedor_lbl",
+    "riesgo_pago", "hipoteca_alerta", "folio_real", "garantia_str", "notas_utiles",
 ]
 
 
@@ -56,6 +57,8 @@ def validate_props(props):
             errors.append(f"Item #{i}: st inválido '{p.get('st')}'")
         if p.get("acreedor_tipo") not in ("banco", "sofom", "particular", "familiar", "laboral"):
             errors.append(f"Item #{i}: acreedor_tipo inválido '{p.get('acreedor_tipo')}'")
+        if p.get("riesgo_pago") not in ("alto", "medio", "bajo"):
+            errors.append(f"Item #{i}: riesgo_pago inválido '{p.get('riesgo_pago')}'")
         # Bounding box sanity check for Aguascalientes (sec1 & sec3)
         if p.get("sec") in ("sec1", "sec3"):
             lat, lon = float(p["lat"]), float(p["lon"])
@@ -110,7 +113,8 @@ def main():
                     p["estatus"] = "1ª Alm. reciente (verificar si desierta)"
                     moved_to_sec3 += 1
                 elif p["st"] == "remanente" and p["estatus"].startswith("Futura"):
-                    p["estatus"] = "No comprada → 2ª Alm. (pasada)"
+                    alm = "3ª Alm." if "3ª" in p["estatus"] else "2ª Alm."
+                    p["estatus"] = f"No comprada → {alm} (pasada)"
                     marked_past_rem += 1
             elif p["sec"] == "sec2" and p["fecha_iso"] < cutoff_iso and p["st"] == "futura":
                 p["st"] = "reciente"
@@ -161,8 +165,9 @@ def main():
     }
     fields = [
         "grupo", "tipo", "estatus", "fecha_subasta", "direccion", "superficie",
-        "valuacion_original", "postura_legal", "descuento_pct", "adeudo_fiscal",
-        "google_maps_url", "poe_pdf", "poe_pagina", "poe_url_oficial",
+        "valuacion_original", "postura_legal", "descuento_pct", "garantia_requerida",
+        "riesgo_pago_extra", "hipotecas_y_cargas", "folio_real", "notas_utiles",
+        "adeudo_fiscal", "google_maps_url", "poe_pdf", "poe_pagina", "poe_url_oficial",
     ]
     with open(CSV_PATH, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -178,6 +183,11 @@ def main():
                 "valuacion_original": p["avaluo_str"],
                 "postura_legal": p["precio_str"],
                 "descuento_pct": f"-{p['descuento_pct']}%",
+                "garantia_requerida": p["garantia_str"],
+                "riesgo_pago_extra": p["riesgo_pago"],
+                "hipotecas_y_cargas": p["hipoteca_alerta"],
+                "folio_real": p["folio_real"],
+                "notas_utiles": p["notas_utiles"],
                 "adeudo_fiscal": p["fiscal"],
                 "google_maps_url": p["maps"],
                 "poe_pdf": f"periodicos/{p['pdf']}",
@@ -204,6 +214,9 @@ def main():
             desc = saxutils.escape(
                 f"Valuación original: {p['avaluo_str']} MXN ({p['avaluo_nota']})\n"
                 f"Postura legal: {p['precio_str']} MXN (-{p['descuento_pct']}%)\n"
+                f"{p['garantia_str']}\n"
+                f"Riesgo pagos extra ({p['riesgo_pago'].upper()}): {p['hipoteca_alerta']}\n"
+                f"Info útil: {p['notas_utiles'] or '—'}\n"
                 f"Subasta: {p['fecha']}\n"
                 f"Estatus: {p['estatus']}\n"
                 f"Dirección: {p['dir']}\n"

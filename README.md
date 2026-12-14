@@ -1,6 +1,6 @@
 # Remates Judiciales · Aguascalientes (POE 2026)
 
-Sitio web estático con mapa interactivo (marcadores de precio) y tabla sincronizada de inmuebles en remate publicados en la **Segunda Sección (*Judiciales y Generales*)** del **Periódico Oficial del Estado de Aguascalientes** (septiembre–diciembre 2026; corte al 8 de diciembre de 2026).
+Sitio web estático con mapa interactivo (marcadores de precio) y tabla sincronizada de inmuebles en remate publicados en la **Segunda Sección (*Judiciales y Generales*)** del **Periódico Oficial del Estado de Aguascalientes** (septiembre–diciembre 2026; corte al 14 de diciembre de 2026).
 
 ## Sitio en vivo
 - **GitHub Pages:** https://www.guidotorres.mx/remates-aguascalientes/

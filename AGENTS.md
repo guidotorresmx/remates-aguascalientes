@@ -122,11 +122,21 @@ Cada objeto dentro del arreglo `window.REMATES_DATA = [...]` en `data.js` debe r
   "avaluo_nota": "Calculado (base 2/3)",
   "descuento_pct": 33.3,
   "acreedor_tipo": "familiar",
-  "acreedor_lbl": "Familiar / Sucesión"
+  "acreedor_lbl": "Familiar / Sucesión",
+  "riesgo_pago": "medio",
+  "hipoteca_alerta": "Sin dato de adeudo fiscal en el edicto (verificar en municipio/IRCEA)",
+  "folio_real": "",
+  "garantia_str": "Garantía 20%: $84,648",
+  "notas_utiles": ""
 }
 ```
 
 Valores permitidos:
+- `riesgo_pago` (alerta visual de posibles pagos grandes pendientes):
+  - `"alto"` — Hipoteca adicional reportada (INFONAVIT/FOVISSSTE), acreedores diversos hipotecarios/particulares, embargo preventivo, predial > \$30,000 MXN, o juicio laboral/agrario (que omite gravámenes en el edicto).
+  - `"medio"` — Condominio/coto privado (posibles cuotas atrasadas), predial \$10,000–\$30,000, predial a cargo del comprador aparte, o sin dato fiscal en el edicto.
+  - `"bajo"` — Sin hipotecas extra reportadas y predial bajo (< \$10,000) o nulo (la hipoteca del propio juicio bancario se cancela conforme al Art. 502 CPC Ags).
+- `folio_real`, `garantia_str`, `hipoteca_alerta`, `notas_utiles` — Metadatos prácticos extraídos del PDF (Folio Real para pedir CLG en IRCEA, depósito de garantía 20% civil / 10% laboral / 10% avalúo BIDE, alertas de condominio, copropiedad o quién cubre el predial).
 - `acreedor_tipo` (colorea los marcadores del mapa sin agregar columna de acreedor a la tabla):
   - `"banco"` (`"Banco"`) — Bancos y fideicomisos bancarios (Banorte, BBVA, Scotiabank, Afirme, ABC Capital, SIFIA, etc.).
   - `"sofom"` (`"SOFOM / Cesión"`) — SOFOMes, financieras y cesionarios de cartera bancaria/litigiosa.

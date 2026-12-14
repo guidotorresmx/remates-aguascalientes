@@ -477,6 +477,79 @@
       white-space: nowrap;
     }
 
+    .risk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-bottom: 4px;
+    }
+    .risk-alto {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fda4af;
+    }
+    .risk-medio {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+    .risk-bajo {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #6ee7b7;
+    }
+
+    .alerta-txt {
+      font-size: 0.72rem;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+
+    .pop-alert {
+      margin: 6px 0;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+    .pop-alert.risk-alto {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+    .pop-alert.risk-medio {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+    .pop-alert.risk-bajo {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+
     .subtext {
       font-size: 0.72rem;
       color: var(--text-muted);
@@ -1034,7 +1107,7 @@
           <h1>
             Remates Judiciales · <span class="text-gradient">Aguascalientes</span>
           </h1>
-          <p>Extraído del Periódico Oficial del Estado (Sept–Dic 2026 · Corte: 8 dic 2026)</p>
+          <p>Extraído del Periódico Oficial del Estado (Sept–Dic 2026 · Corte: 14 dic 2026)</p>
         </div>
         <div class="header-actions">
           <button class="btn btn-guide" id="btnGuide" type="button">
@@ -1048,8 +1121,8 @@
       <section class="controls-deck" aria-label="Filtros y secciones de remates">
         <div class="tabs-bar">
           <div class="tabs" id="secTabs">
-            <button class="tab active" type="button" data-sec="sec1">1. Ags: Futuras y No Compradas (32)</button>
-            <button class="tab" type="button" data-sec="sec3">2. Ags: Recientes Nov–Dic 2026 (19)</button>
+            <button class="tab active" type="button" data-sec="sec1">1. Ags: Futuras y No Compradas (26)</button>
+            <button class="tab" type="button" data-sec="sec3">2. Ags: Recientes Nov–Dic 2026 (25)</button>
             <button class="tab" type="button" data-sec="sec2">3. Otros Estados (4)</button>
             <button class="tab" type="button" data-sec="all">Todas (55)</button>
           </div>
@@ -1076,6 +1149,12 @@
               <option value="particular">🟠 Particular</option>
               <option value="familiar">🟢 Familiar / Sucesión</option>
               <option value="laboral">🔴 Laboral / Agrario</option>
+            </select>
+            <select id="riesgoFilter" aria-label="Filtrar por riesgo de pagos pendientes">
+              <option value="all">Pagos extra: Todos</option>
+              <option value="alto">🔴 Posible pago grande</option>
+              <option value="medio">🟡 Revisar cargas / condominio</option>
+              <option value="bajo">🟢 Sin cargas extra</option>
             </select>
             <select id="maxPrice" aria-label="Filtrar por postura máxima">
               <option value="0">Cualquier postura</option>
@@ -1105,13 +1184,13 @@
               <span title="Divorcios y sucesiones familiares"><span class="dot" style="background:var(--c-familiar)"></span>Familiar / Sucesión</span>
               <span title="Juntas de Conciliación y Arbitraje o Tribunal Agrario"><span class="dot" style="background:var(--c-laboral)"></span>Laboral / Agrario</span>
             </div>
-            <span id="mapCounter">32 pines</span>
+            <span id="mapCounter">26 pines</span>
           </div>
         </div>
 
         <div class="list-pane" id="listPane">
           <div class="stats-row">
-            <span id="resultSummary">Mostrando <strong>32</strong> inmuebles</span>
+            <span id="resultSummary">Mostrando <strong>26</strong> inmuebles</span>
             <span class="sync-hint">Mapa y tabla sincronizados · clic o hover para resaltar</span>
           </div>
 
@@ -1124,6 +1203,7 @@
                   <th>Dirección y Superficie</th>
                   <th>Valuación Original</th>
                   <th>Postura Legal</th>
+                  <th>Hipotecas y Pagos Extra</th>
                   <th>Mapa</th>
                   <th>Periódico PDF</th>
                 </tr>
@@ -1359,6 +1439,15 @@
               </div>
             </li>
             <li class="step-item">
+              <span class="step-num">🔍</span>
+              <div>
+                <strong>Cómo verificar posibles hipotecas, predial y agua antes de pujar</strong><br />
+                • <strong>Semáforo de pagos extra:</strong> <strong style="color:#fda4af;">🔴 Posible pago grande</strong> = reporta hipoteca adicional (INFONAVIT/FOVISSSTE), embargo, predial &gt;$30k o juicio laboral/agrario que omite gravámenes · <strong style="color:#fcd34d;">🟡 Revisar cargas</strong> = condominio (cuotas), predial medio ($10k–$30k) o sin dato fiscal · <strong style="color:#6ee7b7;">🟢 Sin cargas extra</strong> = sin hipotecas adicionales reportadas y predial bajo/nulo (la hipoteca del propio juicio bancario se cancela al adjudicarte, Art. 502 CPC).<br />
+                • <strong>Hipotecas y embargos (IRCEA):</strong> tramita el <em>Certificado de Libertad o Existencia de Gravámenes</em> (<a href="https://www.aguascalientes.gob.mx/tramites/tramite/EDO-IRC-18" target="_blank" rel="noopener">EDO-IRC-18</a>, $475 MXN, 6 días hábiles) usando el <strong>Folio Real</strong> mostrado en la tabla/PDF, o revisa el certificado ya agregado en el expediente del juzgado.<br />
+                • <strong>Predial y agua:</strong> consulta predial en <a href="https://www.ags.gob.mx" target="_blank" rel="noopener">ags.gob.mx</a> (clave catastral / cuenta predial) y agua en <a href="https://www.miaa.mx" target="_blank" rel="noopener">miaa.mx</a> o WhatsApp MIAA (<code>449 469 9943</code>). En condominios privados pregunta en administración por cuotas atrasadas.
+              </div>
+            </li>
+            <li class="step-item">
               <span class="step-num">💡</span>
               <div>
                 <strong>Costos adicionales a presupuestar</strong><br />
@@ -1403,6 +1492,7 @@
       sec: 'sec1',
       cat: 'all',
       acreedor: 'all',
+      riesgo: 'all',
       q: '',
       maxPrice: 0,
       sort: 'default',
@@ -1410,6 +1500,12 @@
       hoveredId: null
     };
     let markerById = {};
+
+    const RISK_META = {
+      alto: { cls: 'risk-alto', label: '🔴 Posible pago grande' },
+      medio: { cls: 'risk-medio', label: '🟡 Revisar cargas' },
+      bajo: { cls: 'risk-bajo', label: '🟢 Sin cargas extra' }
+    };
 
     const ACREEDOR_COLORS = {
       banco: { cls: 'pin-banco', bg: 'var(--c-banco)', hex: '#3b82f6' },
@@ -1430,9 +1526,10 @@
         if (state.cat === 'remanente' && p.st !== 'remanente') return false;
         if (state.cat !== 'all' && state.cat !== 'remanente' && p.cat !== state.cat) return false;
         if (state.acreedor !== 'all' && p.acreedor_tipo !== state.acreedor) return false;
+        if (state.riesgo !== 'all' && p.riesgo_pago !== state.riesgo) return false;
         if (state.maxPrice > 0 && p.precio > state.maxPrice) return false;
         if (qNorm) {
-          const hay = `${p.dir} ${p.tipo} ${p.estatus} ${p.fecha} ${p.acreedor_lbl || ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const hay = `${p.dir} ${p.tipo} ${p.estatus} ${p.fecha} ${p.acreedor_lbl || ''} ${p.hipoteca_alerta || ''} ${p.folio_real || ''} ${p.notas_utiles || ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
           if (!hay.includes(qNorm)) return false;
         }
         return true;
@@ -1449,16 +1546,21 @@
         : '';
       const discText = p.descuento_pct > 0 ? ` <strong>(-${p.descuento_pct}%)</strong>` : '';
       const cm = colorMeta(p);
+      const rm = RISK_META[p.riesgo_pago] || RISK_META.medio;
+      const notasRow = p.notas_utiles ? `<div class="pop-row"><strong>Info útil:</strong> ${p.notas_utiles}</div>` : '';
+      const garRow = p.garantia_str ? `<div class="pop-row"><strong>${p.garantia_str}</strong></div>` : '';
       return `
         <div class="pop-box">
           <div class="pop-title">${p.tipo}</div>
           <div class="pop-price">${p.precio_str} MXN${discText}</div>
           <div class="pop-aval">Valuación original: <strong>${p.avaluo_str} MXN</strong> <em>(${p.avaluo_nota})</em></div>
+          <div class="pop-alert ${rm.cls}"><strong>${rm.label}:</strong> ${p.hipoteca_alerta || p.fiscal}</div>
           <div class="pop-row"><strong>Tipo de acreedor:</strong> <span class="pop-cred-dot" style="background:${cm.hex}"></span>${p.acreedor_lbl || 'Particular'}</div>
-          <div class="pop-row"><strong>Estatus:</strong> ${p.estatus}</div>
-          <div class="pop-row"><strong>Subasta:</strong> ${p.fecha}</div>
+          <div class="pop-row"><strong>Estatus:</strong> ${p.estatus} · <strong>Subasta:</strong> ${p.fecha}</div>
           <div class="pop-row"><strong>Dirección:</strong> ${p.dir}</div>
-          <div class="pop-row"><strong>Superficie:</strong> ${p.sup} · <strong>Adeudo:</strong> ${p.fiscal}</div>
+          <div class="pop-row"><strong>Superficie:</strong> ${p.sup}</div>
+          ${garRow}
+          ${notasRow}
           <div class="pop-row"><strong>Fuente:</strong> ${p.pdf} (p. ${p.pag})</div>
           <div class="pop-actions">
             <a class="pop-btn" href="${p.maps}" target="_blank" rel="noopener">Google Maps ↗</a>
@@ -1551,12 +1653,15 @@
 
       const tbody = document.getElementById('tableBody');
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-muted);">No se encontraron inmuebles con los filtros seleccionados.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:var(--text-muted);">No se encontraron inmuebles con los filtros seleccionados.</td></tr>`;
       } else {
         tbody.innerHTML = list.map(p => {
           const cm = colorMeta(p);
-          const fiscalTxt = p.fiscal && p.fiscal !== 'No reportado' ? `<div class="subtext">${p.fiscal}</div>` : '';
+          const rm = RISK_META[p.riesgo_pago] || RISK_META.medio;
           const discBadge = p.descuento_pct > 0 ? `<div class="disc-pill">-${p.descuento_pct}%</div>` : `<div class="subtext">Sin descuento</div>`;
+          const garTxt = p.garantia_str ? `<div class="subtext">${p.garantia_str}</div>` : '';
+          const tags = (p.notas_utiles || '').split(' · ').filter(Boolean).map(t => `<span class="meta-tag">${t}</span>`).join('');
+          const tagsHtml = tags ? `<div class="meta-tags">${tags}</div>` : '';
           const prevLink = p.poe_prev
             ? `<a class="link-sm" href="periodicos/${p.poe_prev}#page=${p.poe_prev_pag.split('-')[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Previo (p. ${p.poe_prev_pag})</a>`
             : '';
@@ -1578,7 +1683,12 @@
               <td>
                 <div class="price-cell">${p.precio_str}</div>
                 ${discBadge}
-                ${fiscalTxt}
+                ${garTxt}
+              </td>
+              <td>
+                <span class="risk-pill ${rm.cls}">${rm.label}</span>
+                <div class="alerta-txt">${p.hipoteca_alerta || p.fiscal}</div>
+                ${tagsHtml}
               </td>
               <td>
                 <a class="link-sm" href="${p.maps}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Ver mapa ↗</a>
@@ -1702,6 +1812,10 @@
     });
     document.getElementById('acreedorFilter').addEventListener('change', e => {
       state.acreedor = e.target.value;
+      render(false);
+    });
+    document.getElementById('riesgoFilter').addEventListener('change', e => {
+      state.riesgo = e.target.value;
       render(false);
     });
     document.getElementById('maxPrice').addEventListener('change', e => {
