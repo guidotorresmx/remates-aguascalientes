@@ -110,7 +110,43 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 4,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "remanente",
+    "tipo": "Casa en condominio",
+    "estatus": "Futura + Reprog. (1ª Alm.)",
+    "fecha": "17/12/2026 11:00",
+    "fecha_iso": "2026-12-17T11:00",
+    "short": "$1.02M",
+    "precio_str": "$1,019,475",
+    "precio": 1019475.0,
+    "sup": "67.50 m² (1.11% indiviso)",
+    "fiscal": "No reportado",
+    "dir": "Calle Carrancistas #203-17, Cond. Benedetto, Jardines de Montebello 4ª Etapa, Aguascalientes, Ags.",
+    "lat": 21.93514,
+    "lon": -102.27075,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Carrancistas+203%2C+Jardines+de+Montebello%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-12-14_Num50_Sec2_ID10984.pdf",
+    "pag": "12",
+    "first_pag": "12",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10984.pdf#page=12",
+    "poe_prev": "POE_2026-10-19_Num42_Sec2_ID10942.pdf",
+    "poe_prev_pag": "10-11",
+    "avaluo": 1529212.5,
+    "avaluo_str": "$1,529,213",
+    "avaluo_nota": "Calculado (base 2/3)",
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "particular",
+    "acreedor_lbl": "Particular",
+    "riesgo_pago": "medio",
+    "hipoteca_alerta": "Condominio (revisar cuotas) · Sin dato fiscal en edicto",
+    "folio_real": "",
+    "garantia_str": "Garantía 20%: $203,895",
+    "notas_utiles": "Condominio / cuotas · Postura actualizada vs. 18 nov ($679,650)",
+    "id": 4
+  },
+  {
+    "id": 5,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -172,7 +208,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$2,060,000",
     "avaluo_nota": "Explícito (valor albacea)",
     "descuento_pct": 0.0,
-    "id": 5,
+    "id": 6,
     "acreedor_tipo": "familiar",
     "acreedor_lbl": "Familiar / Sucesión",
     "riesgo_pago": "medio",
@@ -182,7 +218,43 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 6,
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "remanente",
+    "tipo": "Departamento (laboral)",
+    "estatus": "Futura + Reprog. (1ª Alm.)",
+    "fecha": "14/01/2027 09:30",
+    "fecha_iso": "2027-01-14T09:30",
+    "short": "$2.32M",
+    "precio_str": "$2,320,667",
+    "precio": 2320666.66,
+    "sup": "148.52 m² excl. (146.11 m² const.)",
+    "fiscal": "No reportado",
+    "dir": "Av. Arroyo del Molino #301, Torre Sur PB, Cond. Green Towers, Jesús María, Ags.",
+    "lat": 21.93654,
+    "lon": -102.32072,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Green+Towers%2C+Avenida+Arroyo+del+Molino+301%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes",
+    "pdf": "POE_2026-12-14_Num50_Sec2_ID10984.pdf",
+    "pag": "4",
+    "first_pag": "4",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10984.pdf#page=4",
+    "poe_prev": "POE_2026-11-16_Num46_Sec2_ID10962.pdf",
+    "poe_prev_pag": "3",
+    "avaluo": 3481000.0,
+    "avaluo_str": "$3,481,000",
+    "avaluo_nota": "Explícito (pericial)",
+    "descuento_pct": 33.3,
+    "acreedor_tipo": "laboral",
+    "acreedor_lbl": "Laboral / Agrario",
+    "riesgo_pago": "alto",
+    "hipoteca_alerta": "Juicio laboral: edicto omite hipotecas y predial (revisar CLG en IRCEA)",
+    "folio_real": "",
+    "garantia_str": "Garantía 10% (laboral): $232,067",
+    "notas_utiles": "Clave Catastral 05002020068007031 · Condominio / cuotas",
+    "id": 7
+  },
+  {
+    "id": 8,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -244,7 +316,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$2,674,955",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 7,
+    "id": 9,
     "acreedor_tipo": "banco",
     "acreedor_lbl": "Banco",
     "riesgo_pago": "bajo",
@@ -280,7 +352,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,769,000",
     "avaluo_nota": "Explícito (100% avalúo)",
     "descuento_pct": 0.0,
-    "id": 8,
+    "id": 10,
     "acreedor_tipo": "particular",
     "acreedor_lbl": "Particular",
     "riesgo_pago": "alto",
@@ -290,7 +362,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 235056 · División copropiedad (100% avalúo)"
   },
   {
-    "id": 9,
+    "id": 11,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -352,7 +424,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,703,612",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 10,
+    "id": 12,
     "acreedor_tipo": "banco",
     "acreedor_lbl": "Banco",
     "riesgo_pago": "medio",
@@ -360,6 +432,42 @@ window.REMATES_DATA = [
     "folio_real": "",
     "garantia_str": "Garantía 20%: $227,148",
     "notas_utiles": ""
+  },
+  {
+    "sec": "sec1",
+    "cat": "casa",
+    "st": "futura",
+    "tipo": "Casa / Inmueble (sucesión)",
+    "estatus": "Futura — 1ª Alm.",
+    "fecha": "20/01/2027 08:30",
+    "fecha_iso": "2027-01-20T08:30",
+    "short": "$2.53M",
+    "precio_str": "$2,528,924",
+    "precio": 2528924.0,
+    "sup": "No especificada",
+    "fiscal": "No reportado",
+    "dir": "Calle Abraham González #901, Fracc. Insurgentes, Aguascalientes, Ags.",
+    "lat": 21.84891,
+    "lon": -102.30568,
+    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Abraham+Gonz%C3%A1lez+901%2C+Fraccionamiento+Insurgentes%2C+Aguascalientes%2C+Ags.",
+    "pdf": "POE_2026-12-14_Num50_Sec2_ID10984.pdf",
+    "pag": "12",
+    "first_pag": "12",
+    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10984.pdf#page=12",
+    "poe_prev": "",
+    "poe_prev_pag": "",
+    "avaluo": 2528924.0,
+    "avaluo_str": "$2,528,924",
+    "avaluo_nota": "Explícito (dictamen sucesión)",
+    "descuento_pct": 0.0,
+    "acreedor_tipo": "familiar",
+    "acreedor_lbl": "Familiar / Sucesión",
+    "riesgo_pago": "medio",
+    "hipoteca_alerta": "Sin dato de adeudo fiscal en el edicto (verificar en municipio/IRCEA)",
+    "folio_real": "",
+    "garantia_str": "Garantía 20%: $505,785",
+    "notas_utiles": "Venta por sucesión (100% avalúo)",
+    "id": 13
   },
   {
     "sec": "sec1",
@@ -388,7 +496,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$2,420,000",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 11,
+    "id": 14,
     "acreedor_tipo": "banco",
     "acreedor_lbl": "Banco",
     "riesgo_pago": "medio",
@@ -398,7 +506,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 12,
+    "id": 15,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -460,7 +568,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,400,000",
     "avaluo_nota": "Explícito (100% avalúo)",
     "descuento_pct": 0.0,
-    "id": 13,
+    "id": 16,
     "acreedor_tipo": "particular",
     "acreedor_lbl": "Particular",
     "riesgo_pago": "bajo",
@@ -470,7 +578,7 @@ window.REMATES_DATA = [
     "notas_utiles": "División copropiedad (100% avalúo)"
   },
   {
-    "id": 14,
+    "id": 17,
     "sec": "sec1",
     "cat": "casa",
     "st": "futura",
@@ -532,7 +640,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$1,537,000",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 15,
+    "id": 18,
     "acreedor_tipo": "banco",
     "acreedor_lbl": "Banco",
     "riesgo_pago": "alto",
@@ -568,7 +676,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$634,860",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 16,
+    "id": 19,
     "acreedor_tipo": "familiar",
     "acreedor_lbl": "Familiar / Sucesión",
     "riesgo_pago": "medio",
@@ -578,7 +686,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 17,
+    "id": 20,
     "sec": "sec1",
     "cat": "rustico",
     "st": "remanente",
@@ -614,7 +722,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 18,
+    "id": 21,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -650,7 +758,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 326601"
   },
   {
-    "id": 19,
+    "id": 22,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -686,7 +794,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 241906 · Aplica -20% extra por 3ª alm. (-46.7% total)"
   },
   {
-    "id": 20,
+    "id": 23,
     "sec": "sec1",
     "cat": "rustico",
     "st": "remanente",
@@ -722,7 +830,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 21,
+    "id": 24,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -784,7 +892,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$4,223,457",
     "avaluo_nota": "Calculado (2/3 -10%)",
     "descuento_pct": 40.0,
-    "id": 22,
+    "id": 25,
     "acreedor_tipo": "banco",
     "acreedor_lbl": "Banco",
     "riesgo_pago": "medio",
@@ -794,7 +902,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 447106 · Condominio / cuotas"
   },
   {
-    "id": 23,
+    "id": 26,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -830,7 +938,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 24,
+    "id": 27,
     "sec": "sec1",
     "cat": "rustico",
     "st": "remanente",
@@ -866,7 +974,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Hipoteca del juicio se cancela (Art. 502)"
   },
   {
-    "id": 25,
+    "id": 28,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -902,7 +1010,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Hipoteca del juicio se cancela (Art. 502)"
   },
   {
-    "id": 26,
+    "id": 29,
     "sec": "sec1",
     "cat": "casa",
     "st": "remanente",
@@ -938,7 +1046,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Audiencia 30 nov sin preparar (pendiente nueva fecha) · Folio Real 554962"
   },
   {
-    "id": 27,
+    "id": 30,
     "sec": "sec2",
     "cat": "casa",
     "st": "reciente",
@@ -974,7 +1082,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Condominio / cuotas"
   },
   {
-    "id": 28,
+    "id": 31,
     "sec": "sec2",
     "cat": "casa",
     "st": "reciente",
@@ -1010,7 +1118,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Condominio / cuotas"
   },
   {
-    "id": 29,
+    "id": 32,
     "sec": "sec2",
     "cat": "rustico",
     "st": "remanente",
@@ -1046,7 +1154,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 4516546"
   },
   {
-    "id": 30,
+    "id": 33,
     "sec": "sec2",
     "cat": "casa",
     "st": "remanente",
@@ -1082,7 +1190,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 31,
+    "id": 34,
     "sec": "sec3",
     "cat": "industrial",
     "st": "reciente",
@@ -1118,7 +1226,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 67205"
   },
   {
-    "id": 32,
+    "id": 35,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1154,7 +1262,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Condominio / cuotas"
   },
   {
-    "id": 33,
+    "id": 36,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1216,7 +1324,7 @@ window.REMATES_DATA = [
     "avaluo_str": "$352,665",
     "avaluo_nota": "Calculado (base 2/3)",
     "descuento_pct": 33.3,
-    "id": 34,
+    "id": 37,
     "acreedor_tipo": "particular",
     "acreedor_lbl": "Particular",
     "riesgo_pago": "medio",
@@ -1226,7 +1334,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 35,
+    "id": 38,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1262,7 +1370,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 36,
+    "id": 39,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1298,7 +1406,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 37,
+    "id": 40,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1334,7 +1442,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 38,
+    "id": 41,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1370,7 +1478,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 39,
+    "id": 42,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1406,7 +1514,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Condominio / cuotas · Predial cubierto con la venta"
   },
   {
-    "id": 40,
+    "id": 43,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1442,7 +1550,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 41,
+    "id": 44,
     "sec": "sec3",
     "cat": "rustico",
     "st": "reciente",
@@ -1478,7 +1586,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 395938"
   },
   {
-    "id": 42,
+    "id": 45,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1514,7 +1622,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 43,
+    "id": 46,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1550,7 +1658,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Condominio / cuotas"
   },
   {
-    "id": 44,
+    "id": 47,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1586,7 +1694,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 45,
+    "id": 48,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1622,7 +1730,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 609652 · Condominio / cuotas"
   },
   {
-    "id": 46,
+    "id": 49,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1658,7 +1766,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Condominio / cuotas"
   },
   {
-    "id": 47,
+    "id": 50,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1694,79 +1802,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 48,
-    "sec": "sec3",
-    "cat": "casa",
-    "st": "reciente",
-    "tipo": "Casa en condominio",
-    "estatus": "1ª Alm. reciente (verificar si desierta)",
-    "fecha": "18/11/2026 11:00",
-    "fecha_iso": "2026-11-18T11:00",
-    "short": "$680K",
-    "precio_str": "$679,650",
-    "precio": 679650.0,
-    "sup": "67.50 m²",
-    "fiscal": "No reportado",
-    "dir": "Calle Carrancistas #203-17, Cond. Benedetto, Jardines de Montebello 4ª Etapa, Aguascalientes, Ags.",
-    "lat": 21.93514,
-    "lon": -102.27075,
-    "maps": "https://www.google.com/maps/search/?api=1&query=Calle+Carrancistas+203%2C+Jardines+de+Montebello%2C+Aguascalientes%2C+Ags.",
-    "pdf": "POE_2026-10-19_Num42_Sec2_ID10942.pdf",
-    "pag": "10-11",
-    "first_pag": "10",
-    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10942.pdf#page=10",
-    "poe_prev": "",
-    "poe_prev_pag": "",
-    "avaluo": 1019475.0,
-    "avaluo_str": "$1,019,475",
-    "avaluo_nota": "Calculado (base 2/3)",
-    "descuento_pct": 33.3,
-    "acreedor_tipo": "particular",
-    "acreedor_lbl": "Particular",
-    "riesgo_pago": "medio",
-    "hipoteca_alerta": "Condominio (revisar cuotas) · Sin dato fiscal en edicto",
-    "folio_real": "",
-    "garantia_str": "Garantía 20%: $135,930",
-    "notas_utiles": "Condominio / cuotas"
-  },
-  {
-    "id": 49,
-    "sec": "sec3",
-    "cat": "casa",
-    "st": "reciente",
-    "tipo": "Departamento",
-    "estatus": "1ª Alm. reciente (verificar si desierta)",
-    "fecha": "18/11/2026 09:30",
-    "fecha_iso": "2026-11-18T09:30",
-    "short": "$2.32M",
-    "precio_str": "$2,320,667",
-    "precio": 2320666.66,
-    "sup": "148.52 m² excl.",
-    "fiscal": "No reportado",
-    "dir": "Av. Arroyo del Molino #301, Torre Sur PB, Cond. Green Towers, Jesús María, Ags.",
-    "lat": 21.93654,
-    "lon": -102.32072,
-    "maps": "https://www.google.com/maps/search/?api=1&query=Green+Towers%2C+Avenida+Arroyo+del+Molino+301%2C+Jes%C3%BAs+Mar%C3%ADa%2C+Aguascalientes",
-    "pdf": "POE_2026-11-16_Num46_Sec2_ID10962.pdf",
-    "pag": "3",
-    "first_pag": "3",
-    "poe_url": "https://eservicios2.aguascalientes.gob.mx/PeriodicoOficial/Archivos/10962.pdf#page=3",
-    "poe_prev": "",
-    "poe_prev_pag": "",
-    "avaluo": 3481000.0,
-    "avaluo_str": "$3,481,000",
-    "avaluo_nota": "Explícito (pericial)",
-    "descuento_pct": 33.3,
-    "acreedor_tipo": "laboral",
-    "acreedor_lbl": "Laboral / Agrario",
-    "riesgo_pago": "alto",
-    "hipoteca_alerta": "Juicio laboral: edicto omite hipotecas y predial (revisar CLG en IRCEA)",
-    "folio_real": "",
-    "garantia_str": "Garantía 10% (laboral): $232,067",
-    "notas_utiles": "Condominio / cuotas"
-  },
-  {
-    "id": 50,
+    "id": 51,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1802,7 +1838,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 342436 · Condominio / cuotas"
   },
   {
-    "id": 51,
+    "id": 52,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1838,7 +1874,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 52,
+    "id": 53,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1874,7 +1910,7 @@ window.REMATES_DATA = [
     "notas_utiles": ""
   },
   {
-    "id": 53,
+    "id": 54,
     "sec": "sec3",
     "cat": "rustico",
     "st": "reciente",
@@ -1910,7 +1946,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Folio Real 397858 · Hipoteca del juicio se cancela (Art. 502)"
   },
   {
-    "id": 54,
+    "id": 55,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
@@ -1946,7 +1982,7 @@ window.REMATES_DATA = [
     "notas_utiles": "Exhorto / BIDE Banco del Bienestar"
   },
   {
-    "id": 55,
+    "id": 56,
     "sec": "sec3",
     "cat": "casa",
     "st": "reciente",
