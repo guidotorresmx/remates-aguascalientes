@@ -3,243 +3,602 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Remates Judiciales · Aguascalientes (POE 2026)</title>
+  <title>Remates Judiciales · Aguascalientes (POE 2026) | guidotorres.mx</title>
+  <meta
+    name="description"
+    content="Mapa interactivo y tabla sincronizada de inmuebles en remate publicados en el Periódico Oficial del Estado de Aguascalientes."
+  />
+  <link rel="icon" href="/assets/logo.cf5d1a9d.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="https://www.guidotorres.mx/css/tokens.css" />
+  <link rel="stylesheet" href="https://www.guidotorres.mx/css/nav.css" />
+  <link rel="stylesheet" href="https://www.guidotorres.mx/css/ui.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script defer src="https://www.guidotorres.mx/js/site-nav.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
+    /* ========================================================================
+       Remates Judiciales Aguascalientes — Page-Specific Styles
+       Shared tokens, navbar, ambient backdrop, and buttons come from guidotorres.mx
+       ======================================================================== */
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --c-futura: #2563eb;
-      --c-remanente: #059669;
-      --c-rustico: #d97706;
-      --c-industrial: #7c3aed;
+      --nav-max-width: 1680px;
+      --c-futura: #3b82f6;
+      --c-remanente: #10b981;
+      --c-rustico: #f59e0b;
+      --c-industrial: #9477f5;
       --c-reciente: #64748b;
-      --c-banco: #2563eb;
-      --c-sofom: #7c3aed;
-      --c-particular: #d97706;
-      --c-familiar: #0d9488;
-      --c-laboral: #dc2626;
-      --row-selected: rgba(37, 99, 235, 0.14);
-      --row-hover: rgba(37, 99, 235, 0.07);
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      --c-banco: #3b82f6;
+      --c-sofom: #9477f5;
+      --c-particular: #f59e0b;
+      --c-familiar: #10b981;
+      --c-laboral: #f43f5e;
+      --row-selected: rgba(148, 119, 245, 0.18);
+      --row-hover: rgba(148, 119, 245, 0.08);
     }
-    html.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --border: #273449;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --row-selected: rgba(59, 130, 246, 0.24);
-      --row-hover: rgba(59, 130, 246, 0.12);
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      color: #c7b8ff;
+      background: rgba(148, 119, 245, 0.12);
+      border: 1px solid rgba(148, 119, 245, 0.24);
+      padding: 1px 6px;
+      border-radius: 6px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+
+    /* ========================================================================
+       Page Shell & Header
+       ======================================================================== */
+    .remates-main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: calc(var(--nav-height) + 18px) 20px 48px;
       display: flex;
       flex-direction: column;
+      gap: 14px;
     }
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
+
+    .page-hero {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
-    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
-    .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      text-decoration: none; cursor: pointer; transition: 0.15s;
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--accent-coral);
+      background: rgba(245, 138, 120, 0.12);
+      border: 1px solid rgba(245, 138, 120, 0.28);
+      margin-bottom: 10px;
     }
-    .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-coral);
+      box-shadow: 0 0 10px var(--accent-coral);
+    }
+
+    .brand h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-guide {
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #d85a4a 0%, #6d46e8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 20px -6px rgba(109, 70, 232, 0.55);
+    }
+
+    .btn-guide:hover {
+      background: linear-gradient(135deg, #e26756 0%, #7c56f2 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 26px -6px rgba(124, 86, 242, 0.65);
+    }
+
+    /* ========================================================================
+       Controls Deck (Tabs + Filters)
+       ======================================================================== */
+    .controls-deck {
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
 
     .tabs-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 18px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tab {
-      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      cursor: pointer; transition: 0.15s;
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .tab:not(.active):hover { border-color: var(--primary); }
+
+    .tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .tab:hover:not(.active) {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .tab.active {
+      color: #ffffff;
+      background: rgba(148, 119, 245, 0.22);
+      border-color: rgba(148, 119, 245, 0.55);
+      box-shadow: 0 0 0 1px rgba(148, 119, 245, 0.2) inset;
+    }
 
     .filters-bar {
-      padding: 10px 18px;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      background: rgba(7, 10, 18, 0.36);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.16s ease, background-color 0.16s ease,
+        border-color 0.16s ease;
+    }
+
+    .chip:hover:not(.active) {
+      color: var(--text-primary);
+      border-color: rgba(245, 138, 120, 0.42);
+    }
+
+    .chip.active {
+      color: var(--accent-coral);
+      background: rgba(245, 138, 120, 0.14);
+      border-color: rgba(245, 138, 120, 0.45);
+    }
+
+    .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      justify-content: space-between;
     }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .chip {
-      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      cursor: pointer; transition: 0.15s;
-    }
-    .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input[type="search"], select {
-      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 12.5px; outline: none;
-    }
-    input[type="search"] { width: 215px; }
-    input[type="search"]:focus, select:focus { border-color: var(--primary); }
 
-    .workspace {
-      flex: 1;
-      display: grid;
-      grid-template-columns: minmax(340px, 0.95fr) minmax(420px, 1.15fr);
-      min-height: 580px;
+    input[type="search"],
+    select {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    @media (max-width: 1080px) {
-      .workspace { grid-template-columns: 1fr; }
-      .map-pane { height: 430px !important; position: static !important; border-right: none; border-bottom: 1px solid var(--border); }
+
+    input[type="search"] {
+      width: 225px;
+    }
+
+    input[type="search"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    input[type="search"]:focus,
+    select:focus {
+      border-color: var(--accent-violet);
+      box-shadow: 0 0 0 3px rgba(148, 119, 245, 0.18);
+    }
+
+    select option {
+      background: #0e111b;
+      color: var(--text-primary);
+    }
+
+    /* ========================================================================
+       Main Split Workspace (Map + Table)
+       ======================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(340px, 0.78fr) minmax(560px, 1.22fr);
+      gap: 16px;
+      align-items: start;
     }
 
     .map-pane {
       position: sticky;
-      top: 60px;
-      height: calc(100vh - 170px);
-      min-height: 460px;
-      border-right: 1px solid var(--border);
+      top: calc(var(--nav-height) + 16px);
+      height: calc(100vh - var(--nav-height) - 36px);
+      min-height: 480px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-glow);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    #map { flex: 1; width: 100%; z-index: 1; }
+
+    #map {
+      flex: 1;
+      width: 100%;
+      z-index: 1;
+      background: #0a0c14;
+    }
+
     .map-subbar {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 7px 12px;
+      background: rgba(11, 13, 22, 0.92);
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--muted);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
     }
-    .legend-inline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; vertical-align: middle; }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    #mapCounter {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-coral);
+      background: rgba(245, 138, 120, 0.12);
+      border: 1px solid rgba(245, 138, 120, 0.28);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
 
     .list-pane {
-      overflow-y: auto;
-      padding: 12px 14px 28px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      min-width: 0;
     }
+
     .stats-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 12.5px;
-      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
     }
-    .stats-row strong { color: var(--text); }
+
+    .stats-row strong {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+    }
+
+    .sync-hint {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
 
     .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       overflow-x: auto;
-      box-shadow: var(--shadow);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+
     thead th {
-      text-align: left; padding: 9px 9px; font-size: 11px; text-transform: uppercase;
-      letter-spacing: 0.03em; color: var(--muted); background: var(--surface-alt);
-      border-bottom: 1px solid var(--border); white-space: nowrap;
+      text-align: left;
+      padding: 10px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: rgba(7, 10, 18, 0.68);
+      border-bottom: 1px solid var(--border-subtle);
+      line-height: 1.3;
     }
+
     tbody tr {
-      border-bottom: 1px solid var(--border);
-      border-left: 4px solid transparent;
+      border-bottom: 1px solid var(--border-subtle);
+      border-left: 3px solid transparent;
       cursor: pointer;
-      transition: background 0.14s, border-color 0.14s;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover, tbody tr.row-hover { background: var(--row-hover); border-left-color: rgba(37, 99, 235, 0.45); }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover,
+    tbody tr.row-hover {
+      background: var(--row-hover);
+      border-left-color: rgba(245, 138, 120, 0.65);
+    }
+
     tbody tr.selected {
       background: var(--row-selected) !important;
-      border-left-color: var(--primary) !important;
-      box-shadow: inset 0 1px 0 rgba(37, 99, 235, 0.25), inset 0 -1px 0 rgba(37, 99, 235, 0.25);
+      border-left-color: var(--accent-violet) !important;
+      box-shadow: inset 0 1px 0 rgba(148, 119, 245, 0.32),
+        inset 0 -1px 0 rgba(148, 119, 245, 0.32);
     }
-    tbody td { padding: 9px 9px; vertical-align: top; line-height: 1.4; }
+
+    tbody td {
+      padding: 9px 8px;
+      vertical-align: top;
+      line-height: 1.4;
+      color: #d6dcf0;
+    }
+
     .badge {
-      display: inline-block; padding: 2px 7px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap;
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.3;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
-    .price-cell { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .aval-cell { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text); }
+
+    .price-cell {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    .aval-cell {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
     .disc-pill {
-      display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 999px;
-      font-size: 10.5px; font-weight: 700; background: rgba(5, 150, 105, 0.15); color: #059669;
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      color: #86efac;
       white-space: nowrap;
     }
-    html.dark .disc-pill { background: rgba(16, 185, 129, 0.2); color: #34d399; }
-    .subtext { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .link-sm {
-      display: inline-block; color: var(--primary); font-weight: 600;
-      text-decoration: none; white-space: nowrap; font-size: 12px;
-    }
-    .link-sm:hover { text-decoration: underline; }
-    .links-col { display: flex; flex-direction: column; gap: 3px; }
 
-    /* Price pill markers on Leaflet */
+    .subtext {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .link-sm {
+      display: inline-block;
+      color: var(--accent-coral);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.76rem;
+      transition: color 0.16s ease;
+    }
+
+    .link-sm:hover {
+      color: var(--accent-violet);
+      text-decoration: underline;
+    }
+
+    .link-sm--muted {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .links-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ========================================================================
+       Leaflet Dark Theme & Price Pins
+       ======================================================================== */
+    .dark-osm-tiles {
+      filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(80%);
+    }
+
+    .leaflet-bar a {
+      background-color: #111422 !important;
+      color: var(--text-primary) !important;
+      border-bottom-color: var(--border-subtle) !important;
+    }
+
+    .leaflet-bar a:hover {
+      background-color: #1c2035 !important;
+      color: var(--accent-coral) !important;
+    }
+
+    .leaflet-control-layers {
+      background: rgba(11, 13, 22, 0.94) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 10px !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    .leaflet-control-attribution {
+      background: rgba(7, 8, 13, 0.78) !important;
+      color: var(--text-muted) !important;
+      font-size: 10px !important;
+    }
+
+    .leaflet-control-attribution a {
+      color: var(--text-secondary) !important;
+    }
+
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: #0e101c !important;
+      color: var(--text-primary) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px !important;
+    }
+
+    .leaflet-popup-close-button {
+      color: var(--text-secondary) !important;
+      padding: 6px 8px 0 0 !important;
+    }
+
+    .leaflet-popup-close-button:hover {
+      color: var(--accent-coral) !important;
+    }
+
     .price-pin {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 3px 8px; border-radius: 999px; font-weight: 800; font-size: 11.5px;
-      color: #fff; white-space: nowrap; border: 2px solid #fff;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11px;
+      color: #ffffff;
+      white-space: nowrap;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
       transform: translate(-50%, -50%);
-      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+      transition: transform 0.14s ease, box-shadow 0.14s ease,
+        border-color 0.14s ease;
     }
-    .price-pin:hover, .price-pin.hover-pin {
+
+    .price-pin:hover,
+    .price-pin.hover-pin {
       transform: translate(-50%, -50%) scale(1.18);
-      border-color: #93c5fd;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.55);
+      border-color: var(--accent-coral);
+      box-shadow: 0 0 0 3px rgba(245, 138, 120, 0.35),
+        0 6px 16px rgba(0, 0, 0, 0.65);
     }
+
     .price-pin.active-pin {
       transform: translate(-50%, -50%) scale(1.26) !important;
-      border: 3px solid #facc15 !important;
-      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45), 0 6px 16px rgba(0, 0, 0, 0.55) !important;
+      border: 2.5px solid #facc15 !important;
+      box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.35),
+        0 8px 20px rgba(0, 0, 0, 0.7) !important;
     }
+
     .pin-futura { background: var(--c-futura); }
     .pin-remanente { background: var(--c-remanente); }
     .pin-rustico { background: var(--c-rustico); }
@@ -250,265 +609,585 @@
     .pin-particular { background: var(--c-particular); }
     .pin-familiar { background: var(--c-familiar); }
     .pin-laboral { background: var(--c-laboral); }
-    .pop-cred-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
 
-    .pop-box { min-width: 245px; font-family: system-ui, sans-serif; color: #0f172a; }
-    .pop-title { font-weight: 700; font-size: 13.5px; margin-bottom: 3px; }
-    .pop-price { font-weight: 800; font-size: 16px; color: #059669; margin-bottom: 2px; }
-    .pop-aval { font-size: 12px; color: #475569; margin-bottom: 6px; }
-    .pop-row { font-size: 12px; color: #334155; margin-bottom: 3px; line-height: 1.35; }
-    .pop-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .pop-cred-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .pop-box {
+      min-width: 245px;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+    }
+
+    .pop-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+      color: var(--text-primary);
+    }
+
+    .pop-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #86efac;
+      margin-bottom: 3px;
+    }
+
+    .pop-aval {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .pop-row {
+      font-size: 0.76rem;
+      color: #c7cee2;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .pop-row strong {
+      color: var(--text-primary);
+    }
+
+    .pop-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .pop-btn {
-      display: inline-block; padding: 4px 9px; border-radius: 6px; font-size: 11.5px;
-      font-weight: 700; text-decoration: none; color: #fff !important; background: #2563eb;
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #d85a4a 0%, #6d46e8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .pop-btn.pdf { background: #0f766e; }
-    .pop-btn.ext { background: #475569; }
-    .footnote { font-size: 11.5px; color: var(--muted); padding: 4px 2px; line-height: 1.5; }
 
-    /* Guide Modal & Inline Card */
-    .btn-guide { background: var(--primary); color: #fff !important; border-color: var(--primary); }
-    .btn-guide:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff !important; }
-    .guide-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
-      font-size: 12.5px;
-      line-height: 1.55;
+    .pop-btn.pdf {
+      background: rgba(148, 119, 245, 0.25);
+      border-color: rgba(148, 119, 245, 0.45);
     }
+
+    .pop-btn.ext {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    /* ========================================================================
+       Footnotes, Inline Guide Card & Modal
+       ======================================================================== */
+    .footnote {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(7, 10, 18, 0.55);
+      border: 1px solid var(--border-subtle);
+      line-height: 1.6;
+    }
+
+    .footnote strong {
+      color: var(--text-primary);
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
     .guide-card summary {
       cursor: pointer;
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 13.5px;
-      color: var(--text);
+      font-size: 0.96rem;
+      color: var(--text-primary);
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
-    .guide-card summary::-webkit-details-marker { display: none; }
-    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    @media (max-width: 780px) { .guide-grid { grid-template-columns: 1fr; } }
+
+    .guide-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
     .guide-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
+      background: rgba(7, 10, 18, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
     }
-    .guide-box h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
-    .guide-box ol, .guide-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--text); }
-    .guide-box li strong { color: var(--text); }
+
+    .guide-box h3 {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--accent-coral);
+    }
+
+    .guide-box ol,
+    .guide-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: var(--text-secondary);
+    }
+
+    .guide-box li strong {
+      color: var(--text-primary);
+    }
+
+    .guide-box a {
+      color: var(--accent-coral);
+      text-decoration: underline;
+      text-decoration-color: rgba(245, 138, 120, 0.4);
+      text-underline-offset: 2px;
+    }
+
+    .guide-box a:hover {
+      color: var(--accent-violet);
+    }
+
     .warn-box {
-      margin-top: 10px;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(217, 119, 6, 0.45);
-      background: rgba(217, 119, 6, 0.1);
-      font-size: 12px;
-      line-height: 1.45;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 3px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 0.8rem;
+      color: #fde68a;
+      line-height: 1.5;
     }
+
+    .warn-box strong {
+      color: #fef3c7;
+    }
+
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 3000; backdrop-filter: blur(2px);
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 10, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 3000;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
     .modal {
-      background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: 14px;
-      max-width: 780px; width: 100%; max-height: 88vh;
-      display: flex; flex-direction: column; overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #0e101c;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 800px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7), var(--shadow-glow);
     }
+
     .modal-head {
-      padding: 14px 18px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .modal-head h2 { font-size: 16px; font-weight: 800; }
+
+    .modal-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
     .modal-tabs {
-      padding: 10px 18px 0; border-bottom: 1px solid var(--border);
-      display: flex; gap: 8px; flex-wrap: wrap; background: var(--surface-alt);
+      padding: 10px 20px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(7, 10, 18, 0.55);
     }
+
     .mtab {
-      padding: 8px 14px; border: none; background: transparent; color: var(--muted);
-      font-size: 13px; font-weight: 700; cursor: pointer;
-      border-bottom: 3px solid transparent; transition: 0.15s;
+      padding: 9px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
     }
-    .mtab.active { color: var(--primary); border-bottom-color: var(--primary); }
-    .modal-body { padding: 16px 18px 20px; overflow-y: auto; font-size: 13px; line-height: 1.55; }
-    .mpanel { display: none; }
-    .mpanel.active { display: block; }
-    .step-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
+    .mtab:hover {
+      color: var(--text-primary);
+    }
+
+    .mtab.active {
+      color: var(--accent-coral);
+      border-bottom-color: var(--accent-coral);
+    }
+
+    .modal-body {
+      padding: 18px 20px 22px;
+      overflow-y: auto;
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: #c7cee2;
+    }
+
+    .modal-body strong {
+      color: var(--text-primary);
+    }
+
+    .modal-body a {
+      color: var(--accent-coral);
+      text-decoration: underline;
+      text-decoration-color: rgba(245, 138, 120, 0.4);
+      text-underline-offset: 2px;
+    }
+
+    .mpanel {
+      display: none;
+    }
+
+    .mpanel.active {
+      display: block;
+    }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .step-item {
-      display: flex; gap: 11px; align-items: flex-start;
-      padding: 10px 12px; border-radius: 9px;
-      background: var(--surface-alt); border: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
     }
+
     .step-num {
-      flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px;
-      background: var(--primary); color: #fff; font-weight: 800; font-size: 12px;
-      display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--gradient-brand);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
     }
+
     .calc-box {
-      margin-top: 12px; padding: 11px 13px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--bg);
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 119, 245, 0.28);
+      background: rgba(148, 119, 245, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
     }
+
     .calc-box input {
-      width: 150px; padding: 5px 9px; border-radius: 7px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 13px; font-weight: 700;
+      width: 165px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
     }
-    .calc-out { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; }
-    .calc-out strong { color: var(--primary); font-variant-numeric: tabular-nums; }
+
+    .calc-box input:focus {
+      border-color: var(--accent-violet);
+      box-shadow: 0 0 0 3px rgba(148, 119, 245, 0.2);
+    }
+
+    .calc-out {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+    }
+
+    .calc-out strong {
+      font-family: var(--font-mono);
+      color: var(--accent-coral);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ========================================================================
+       Responsive
+       ======================================================================== */
+    @media (max-width: 1120px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .map-pane {
+        height: 440px;
+        min-height: 360px;
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .remates-main {
+        padding: calc(var(--nav-height) + 14px) 14px 36px;
+      }
+
+      .page-hero {
+        padding: 16px;
+      }
+
+      input[type="search"] {
+        width: 100%;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .controls select {
+        flex: 1 1 140px;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>Remates Judiciales · Aguascalientes</h1>
-      <p>Extraído del Periódico Oficial del Estado (Sept–Dic 2026 · Corte: 8 dic 2026)</p>
-    </div>
-    <div class="header-actions">
-      <button class="btn btn-guide" id="btnGuide">📖 Cómo participar y qué hacer al ganar</button>
-      <a class="btn" href="remates_todos_aguascalientes.csv" download>⬇ CSV</a>
-      <a class="btn" href="remates_aguascalientes.kml" download>⬇ KML (Google Earth / My Maps)</a>
-      <button class="btn" id="btnTheme" title="Cambiar tema">🌙 Tema</button>
-    </div>
-  </header>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
 
-  <div class="tabs-bar">
-    <div class="tabs" id="secTabs">
-      <button class="tab active" data-sec="sec1">1. Ags: Futuras y No Compradas (32)</button>
-      <button class="tab" data-sec="sec3">2. Ags: Recientes Nov–Dic 2026 (19)</button>
-      <button class="tab" data-sec="sec2">3. Otros Estados (4)</button>
-      <button class="tab" data-sec="all">Todas (55)</button>
-    </div>
-    <div class="chip-group">
-      <button class="btn" id="btnMetro">🎯 Metro Ags</button>
-      <button class="btn" id="btnFit">🗺️ Ajustar mapa</button>
-    </div>
-  </div>
+  <div id="page-container">
+    <site-nav active="remates"></site-nav>
 
-  <div class="filters-bar">
-    <div class="chip-group" id="catChips">
-      <button class="chip active" data-cat="all">Todos</button>
-      <button class="chip" data-cat="casa">Casas / Deptos</button>
-      <button class="chip" data-cat="rustico">Parcelas / Terrenos</button>
-      <button class="chip" data-cat="industrial">Lote Industrial</button>
-      <button class="chip" data-cat="remanente">Solo 2ª/3ª Alm. o Reprog.</button>
-    </div>
-    <div class="controls">
-      <input type="search" id="searchInput" placeholder="Buscar calle, fracc. o municipio..." />
-      <select id="acreedorFilter">
-        <option value="all">Acreedor: Todos</option>
-        <option value="banco">🔵 Banco</option>
-        <option value="sofom">🟣 SOFOM / Cesión</option>
-        <option value="particular">🟠 Particular</option>
-        <option value="familiar">🟢 Familiar / Sucesión</option>
-        <option value="laboral">🔴 Laboral / Agrario</option>
-      </select>
-      <select id="maxPrice">
-        <option value="0">Cualquier postura</option>
-        <option value="500000">Hasta $500K</option>
-        <option value="1000000">Hasta $1M</option>
-        <option value="2000000">Hasta $2M</option>
-        <option value="5000000">Hasta $5M</option>
-      </select>
-      <select id="sortBy">
-        <option value="default">Orden: Fecha subasta</option>
-        <option value="price_asc">Menor postura primero</option>
-        <option value="price_desc">Mayor postura primero</option>
-        <option value="disc_desc">Mayor descuento (%)</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="workspace">
-    <div class="map-pane">
-      <div id="map"></div>
-      <div class="map-subbar">
-        <div class="legend-inline">
-          <span title="Bancos y fideicomisos bancarios"><span class="dot" style="background:var(--c-banco)"></span>Banco</span>
-          <span title="SOFOMes, financieras y cesionarios de cartera"><span class="dot" style="background:var(--c-sofom)"></span>SOFOM / Cesión</span>
-          <span title="Remates civiles o hipotecarios entre particulares"><span class="dot" style="background:var(--c-particular)"></span>Particular</span>
-          <span title="Divorcios y sucesiones familiares"><span class="dot" style="background:var(--c-familiar)"></span>Familiar / Sucesión</span>
-          <span title="Juntas de Conciliación y Arbitraje o Tribunal Agrario"><span class="dot" style="background:var(--c-laboral)"></span>Laboral / Agrario</span>
+    <main class="remates-main">
+      <header class="page-hero">
+        <div class="brand">
+          <div class="hero-eyebrow">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>Periódico Oficial · Aguascalientes</span>
+          </div>
+          <h1>
+            Remates Judiciales · <span class="text-gradient">Aguascalientes</span>
+          </h1>
+          <p>Extraído del Periódico Oficial del Estado (Sept–Dic 2026 · Corte: 8 dic 2026)</p>
         </div>
-        <span id="mapCounter">32 pines</span>
-      </div>
-    </div>
+        <div class="header-actions">
+          <button class="btn btn-guide" id="btnGuide" type="button">
+            📖 Cómo participar y qué hacer al ganar
+          </button>
+          <a class="btn" href="remates_todos_aguascalientes.csv" download>⬇ CSV</a>
+          <a class="btn" href="remates_aguascalientes.kml" download>⬇ KML (Google Earth / My Maps)</a>
+        </div>
+      </header>
 
-    <div class="list-pane" id="listPane">
-      <div class="stats-row">
-        <span id="resultSummary">Mostrando <strong>32</strong> inmuebles</span>
-        <span>Mapa y tabla sincronizados · clic o hover para resaltar</span>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tipo</th>
-              <th>Estatus y Fecha</th>
-              <th>Dirección y Superficie</th>
-              <th>Valuación Original</th>
-              <th>Postura Legal</th>
-              <th>Mapa</th>
-              <th>Periódico PDF</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-
-      <p class="footnote">
-        * Notas: La <strong>Valuación Original</strong> se toma explícitamente del avalúo cuando el edicto lo indica, o se calcula exactamente a partir de la fórmula legal señalada en el edicto (2/3 del avalúo en 1ª almoneda; 2/3 con rebaja del 10% = 60% del avalúo conforme al art. 496 CPC en 2ª/3ª almoneda). En Fracc. Villalta ($415,333*) el edicto tiene errata entre cifra y letra ("trescientos treinta mil pesos"). En Fracc. El Cedazo ($1,135,542*) aplica adicionalmente el 20% por 3ª almoneda (descuento efectivo -46.7%).<br />
-        🖍️ <strong>PDFs subrayados:</strong> los ejemplares en <code>PDF (p. X)</code> incluyen subrayado por colores sobre cada edicto de remate — <strong>Lila</strong>: juzgado/expediente · <strong>Amarillo</strong>: fecha/almoneda · <strong>Azul</strong>: dirección/superficie · <strong>Verde</strong>: postura legal/avalúo · <strong>Coral</strong>: adeudos fiscales y acreedores diversos.
-      </p>
-
-      <details class="guide-card">
-        <summary>
-          <span>📖 Guía rápida: cómo participar en el remate y qué hacer si ganas (Aguascalientes)</span>
-          <span class="link-sm" onclick="event.preventDefault(); openGuide('participar');">Abrir guía completa ↗</span>
-        </summary>
-        <div class="guide-grid">
-          <div class="guide-box">
-            <h3>1. Cómo participar en la subasta</h3>
-            <ol>
-              <li><strong>Revisión previa:</strong> abre el PDF del edicto, visita el inmueble por fuera y revisa el expediente en el juzgado (certificado de gravámenes, acreedores diversos, ocupación y adeudos de predial/agua).</li>
-              <li><strong>Depósito de garantía (Art. 485 CPC Ags):</strong> deposita el <strong>20% de la postura legal</strong> a disposición del juzgado (confirma cuenta/institución vigente en la Secretaría del Juzgado; en remates laborales es 10% de postura y en exhortos CDMX/federales 10% del avalúo vía BIDE del Banco del Bienestar).</li>
-              <li><strong>Escrito de postura (Art. 487):</strong> presenta tus generales, precio ofrecido (igual o mayor a la postura legal), forma de pago, sumisión al juez y el comprobante original del depósito.</li>
-              <li><strong>Audiencia y pujas:</strong> acude puntual con identificación oficial. Tras 30 min de espera se califican posturas y se abren pujas de viva voz. Si no ganas, se te devuelve tu depósito al concluir la diligencia.</li>
-            </ol>
+      <section class="controls-deck" aria-label="Filtros y secciones de remates">
+        <div class="tabs-bar">
+          <div class="tabs" id="secTabs">
+            <button class="tab active" type="button" data-sec="sec1">1. Ags: Futuras y No Compradas (32)</button>
+            <button class="tab" type="button" data-sec="sec3">2. Ags: Recientes Nov–Dic 2026 (19)</button>
+            <button class="tab" type="button" data-sec="sec2">3. Otros Estados (4)</button>
+            <button class="tab" type="button" data-sec="all">Todas (55)</button>
           </div>
-          <div class="guide-box">
-            <h3>2. Qué hacer cuando ganas la subasta</h3>
-            <ol>
-              <li><strong>Auto aprobatorio:</strong> el juez dicta el acuerdo que aprueba el remate y declara fincada la venta a tu favor.</li>
-              <li><strong>Pagar el saldo en 10 días (Art. 494):</strong> consigna el <strong>80% restante</strong> del precio dentro de los <strong>10 días hábiles</strong> siguientes a la prevención judicial. <em>Si no pagas a tiempo, pierdes la venta y el depósito de garantía.</em></li>
-              <li><strong>Adeudos y gravámenes:</strong> verifica la cancelación de gravámenes anteriores y cubre/retiene los adeudos fiscales (predial) o créditos preferentes indicados en el edicto.</li>
-              <li><strong>Escrituración (Art. 495):</strong> el juez da <strong>3 días</strong> al deudor para firmar la escritura ante el notario que designes; si no comparece, el juez firma en rebeldía. Cubres ISABI, notaría e inscripción en RPP.</li>
-              <li><strong>Posesión material:</strong> tramita la entrega material ante el juzgado; si el inmueble está ocupado, se ordena requerimiento voluntario y, en su caso, lanzamiento judicial.</li>
-            </ol>
-          </div>
-          <div class="guide-box" style="grid-column: 1 / -1;">
-            <h3>3. Cómo checar si una casa ya se vendió o sigue disponible (Listas de Acuerdos)</h3>
-            <p style="font-size:12px;color:var(--muted);margin:4px 0 8px;">
-              El Periódico Oficial no publica resultados de subastas, pero puedes verificar gratis y <strong>sin registro</strong> el estatus real del expediente en el portal del Poder Judicial de Aguascalientes:
-            </p>
-            <ol>
-              <li>Abre el <strong>PDF subrayado</strong> del inmueble y copia el <strong>Juzgado</strong> y el <strong>número de expediente</strong> (resaltados en <strong>lila</strong>, p. ej. <code>JUZGADO TERCERO DE LO CIVIL</code>, <code>1182/2022</code>).</li>
-              <li>Entra a <a href="http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/HistorialDeAcuerdos" target="_blank" rel="noopener"><strong>Consulta por expediente (MAJAT — Poder Judicial Ags.)</strong></a>, elige <strong>Área</strong> (juzgado), <strong>Materia</strong> (<code>CIVIL</code> o <code>FAMILIAR</code>), <strong>Tipo de documento:</strong> <code>EXPEDIENTE</code> y escribe el número en <strong>Consecutivo</strong>.</li>
-              <li>Revisa los acuerdos a partir de la fecha de subasta (<a href="#" onclick="event.preventDefault();openGuide('estatus')">ver guía completa y significado de cada acuerdo</a>).</li>
-            </ol>
+          <div class="chip-group">
+            <button class="btn btn-sm" id="btnMetro" type="button">🎯 Metro Ags</button>
+            <button class="btn btn-sm" id="btnFit" type="button">🗺️ Ajustar mapa</button>
           </div>
         </div>
-      </details>
-    </div>
+
+        <div class="filters-bar">
+          <div class="chip-group" id="catChips">
+            <button class="chip active" type="button" data-cat="all">Todos</button>
+            <button class="chip" type="button" data-cat="casa">Casas / Deptos</button>
+            <button class="chip" type="button" data-cat="rustico">Parcelas / Terrenos</button>
+            <button class="chip" type="button" data-cat="industrial">Lote Industrial</button>
+            <button class="chip" type="button" data-cat="remanente">Solo 2ª/3ª Alm. o Reprog.</button>
+          </div>
+          <div class="controls">
+            <input type="search" id="searchInput" placeholder="Buscar calle, fracc. o municipio..." />
+            <select id="acreedorFilter" aria-label="Filtrar por tipo de acreedor">
+              <option value="all">Acreedor: Todos</option>
+              <option value="banco">🔵 Banco</option>
+              <option value="sofom">🟣 SOFOM / Cesión</option>
+              <option value="particular">🟠 Particular</option>
+              <option value="familiar">🟢 Familiar / Sucesión</option>
+              <option value="laboral">🔴 Laboral / Agrario</option>
+            </select>
+            <select id="maxPrice" aria-label="Filtrar por postura máxima">
+              <option value="0">Cualquier postura</option>
+              <option value="500000">Hasta $500K</option>
+              <option value="1000000">Hasta $1M</option>
+              <option value="2000000">Hasta $2M</option>
+              <option value="5000000">Hasta $5M</option>
+            </select>
+            <select id="sortBy" aria-label="Ordenar inmuebles">
+              <option value="default">Orden: Fecha subasta</option>
+              <option value="price_asc">Menor postura primero</option>
+              <option value="price_desc">Mayor postura primero</option>
+              <option value="disc_desc">Mayor descuento (%)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <div class="map-pane">
+          <div id="map"></div>
+          <div class="map-subbar">
+            <div class="legend-inline">
+              <span title="Bancos y fideicomisos bancarios"><span class="dot" style="background:var(--c-banco)"></span>Banco</span>
+              <span title="SOFOMes, financieras y cesionarios de cartera"><span class="dot" style="background:var(--c-sofom)"></span>SOFOM / Cesión</span>
+              <span title="Remates civiles o hipotecarios entre particulares"><span class="dot" style="background:var(--c-particular)"></span>Particular</span>
+              <span title="Divorcios y sucesiones familiares"><span class="dot" style="background:var(--c-familiar)"></span>Familiar / Sucesión</span>
+              <span title="Juntas de Conciliación y Arbitraje o Tribunal Agrario"><span class="dot" style="background:var(--c-laboral)"></span>Laboral / Agrario</span>
+            </div>
+            <span id="mapCounter">32 pines</span>
+          </div>
+        </div>
+
+        <div class="list-pane" id="listPane">
+          <div class="stats-row">
+            <span id="resultSummary">Mostrando <strong>32</strong> inmuebles</span>
+            <span class="sync-hint">Mapa y tabla sincronizados · clic o hover para resaltar</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Estatus y Fecha</th>
+                  <th>Dirección y Superficie</th>
+                  <th>Valuación Original</th>
+                  <th>Postura Legal</th>
+                  <th>Mapa</th>
+                  <th>Periódico PDF</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+
+          <p class="footnote">
+            * Notas: La <strong>Valuación Original</strong> se toma explícitamente del avalúo cuando el edicto lo indica, o se calcula exactamente a partir de la fórmula legal señalada en el edicto (2/3 del avalúo en 1ª almoneda; 2/3 con rebaja del 10% = 60% del avalúo conforme al art. 496 CPC en 2ª/3ª almoneda). En Fracc. Villalta ($415,333*) el edicto tiene errata entre cifra y letra ("trescientos treinta mil pesos"). En Fracc. El Cedazo ($1,135,542*) aplica adicionalmente el 20% por 3ª almoneda (descuento efectivo -46.7%).<br />
+            🖍️ <strong>PDFs subrayados:</strong> los ejemplares en <code>PDF (p. X)</code> incluyen subrayado por colores sobre cada edicto de remate — <strong>Lila</strong>: juzgado/expediente · <strong>Amarillo</strong>: fecha/almoneda · <strong>Azul</strong>: dirección/superficie · <strong>Verde</strong>: postura legal/avalúo · <strong>Coral</strong>: adeudos fiscales y acreedores diversos.
+          </p>
+
+          <details class="guide-card">
+            <summary>
+              <span>📖 Guía rápida: cómo participar en el remate y qué hacer si ganas (Aguascalientes)</span>
+              <span class="link-sm" onclick="event.preventDefault(); openGuide('participar');">Abrir guía completa ↗</span>
+            </summary>
+            <div class="guide-grid">
+              <div class="guide-box">
+                <h3>1. Cómo participar en la subasta</h3>
+                <ol>
+                  <li><strong>Revisión previa:</strong> abre el PDF del edicto, visita el inmueble por fuera y revisa el expediente en el juzgado (certificado de gravámenes, acreedores diversos, ocupación y adeudos de predial/agua).</li>
+                  <li><strong>Depósito de garantía (Art. 485 CPC Ags):</strong> deposita el <strong>20% de la postura legal</strong> a disposición del juzgado (confirma cuenta/institución vigente en la Secretaría del Juzgado; en remates laborales es 10% de postura y en exhortos CDMX/federales 10% del avalúo vía BIDE del Banco del Bienestar).</li>
+                  <li><strong>Escrito de postura (Art. 487):</strong> presenta tus generales, precio ofrecido (igual o mayor a la postura legal), forma de pago, sumisión al juez y el comprobante original del depósito.</li>
+                  <li><strong>Audiencia y pujas:</strong> acude puntual con identificación oficial. Tras 30 min de espera se califican posturas y se abren pujas de viva voz. Si no ganas, se te devuelve tu depósito al concluir la diligencia.</li>
+                </ol>
+              </div>
+              <div class="guide-box">
+                <h3>2. Qué hacer cuando ganas la subasta</h3>
+                <ol>
+                  <li><strong>Auto aprobatorio:</strong> el juez dicta el acuerdo que aprueba el remate y declara fincada la venta a tu favor.</li>
+                  <li><strong>Pagar el saldo en 10 días (Art. 494):</strong> consigna el <strong>80% restante</strong> del precio dentro de los <strong>10 días hábiles</strong> siguientes a la prevención judicial. <em>Si no pagas a tiempo, pierdes la venta y el depósito de garantía.</em></li>
+                  <li><strong>Adeudos y gravámenes:</strong> verifica la cancelación de gravámenes anteriores y cubre/retiene los adeudos fiscales (predial) o créditos preferentes indicados en el edicto.</li>
+                  <li><strong>Escrituración (Art. 495):</strong> el juez da <strong>3 días</strong> al deudor para firmar la escritura ante el notario que designes; si no comparece, el juez firma en rebeldía. Cubres ISABI, notaría e inscripción en RPP.</li>
+                  <li><strong>Posesión material:</strong> tramita la entrega material ante el juzgado; si el inmueble está ocupado, se ordena requerimiento voluntario y, en su caso, lanzamiento judicial.</li>
+                </ol>
+              </div>
+              <div class="guide-box" style="grid-column: 1 / -1;">
+                <h3>3. Cómo checar si una casa ya se vendió o sigue disponible (Listas de Acuerdos)</h3>
+                <p style="font-size:0.8rem;color:var(--text-secondary);margin:4px 0 10px;">
+                  El Periódico Oficial no publica resultados de subastas, pero puedes verificar gratis y <strong>sin registro</strong> el estatus real del expediente en el portal del Poder Judicial de Aguascalientes:
+                </p>
+                <ol>
+                  <li>Abre el <strong>PDF subrayado</strong> del inmueble y copia el <strong>Juzgado</strong> y el <strong>número de expediente</strong> (resaltados en <strong>lila</strong>, p. ej. <code>JUZGADO TERCERO DE LO CIVIL</code>, <code>1182/2022</code>).</li>
+                  <li>Entra a <a href="http://serviciosweb.poderjudicialags.gob.mx/Majat/Acuerdos/HistorialDeAcuerdos" target="_blank" rel="noopener"><strong>Consulta por expediente (MAJAT — Poder Judicial Ags.)</strong></a>, elige <strong>Área</strong> (juzgado), <strong>Materia</strong> (<code>CIVIL</code> o <code>FAMILIAR</code>), <strong>Tipo de documento:</strong> <code>EXPEDIENTE</code> y escribe el número en <strong>Consecutivo</strong>.</li>
+                  <li>Revisa los acuerdos a partir de la fecha de subasta (<a href="#" onclick="event.preventDefault();openGuide('estatus')">ver guía completa y significado de cada acuerdo</a>).</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-meta">
+          guidotorresmx · Remates Judiciales Aguascalientes ·
+          <a href="https://github.com/guidotorresmx/remates-aguascalientes" target="_blank" rel="noopener noreferrer">GitHub</a>
+          · <a href="/">Inicio</a>
+        </p>
+      </div>
+    </footer>
   </div>
 
   <!-- Full Guide Modal -->
@@ -516,13 +1195,13 @@
     <div class="modal">
       <div class="modal-head">
         <h2 id="guideTitle">📖 Guía para participar en remates judiciales (Aguascalientes)</h2>
-        <button class="btn" id="btnCloseGuide">✕ Cerrar</button>
+        <button class="btn btn-sm" id="btnCloseGuide" type="button">✕ Cerrar</button>
       </div>
       <div class="modal-tabs">
-        <button class="mtab active" data-panel="participar">1. Cómo participar (antes y durante)</button>
-        <button class="mtab" data-panel="ganar">2. Qué hacer cuando ganas la subasta</button>
-        <button class="mtab" data-panel="estatus">3. Checar estatus en juzgado</button>
-        <button class="mtab" data-panel="tips">4. Diferencias por juzgado y riesgos</button>
+        <button class="mtab active" type="button" data-panel="participar">1. Cómo participar (antes y durante)</button>
+        <button class="mtab" type="button" data-panel="ganar">2. Qué hacer cuando ganas la subasta</button>
+        <button class="mtab" type="button" data-panel="estatus">3. Checar estatus en juzgado</button>
+        <button class="mtab" type="button" data-panel="tips">4. Diferencias por juzgado y riesgos</button>
       </div>
       <div class="modal-body">
         <!-- Panel 1 -->
@@ -593,7 +1272,7 @@
               <div>
                 <strong>Consigna el remanente del precio dentro de 10 días hábiles (Art. 494 CPC Ags)</strong><br />
                 Al aprobarse el remate, el Juez te previene para exhibir el <strong>saldo restante del precio ofrecido</strong> (80% restante + cualquier puja adicional que hayas ofertado) en un plazo de <strong>10 días hábiles</strong> para bienes inmuebles (5 días para muebles).<br />
-                <span style="color:#d97706;font-weight:700;">⚠️ Muy importante:</span> Si no consignas el saldo dentro del plazo, el remate queda sin efecto por tu culpa y <strong>pierdes el depósito de garantía</strong>.
+                <span style="color:#fbbf24;font-weight:700;">⚠️ Muy importante:</span> Si no consignas el saldo dentro del plazo, el remate queda sin efecto por tu culpa y <strong>pierdes el depósito de garantía</strong>.
               </div>
             </li>
             <li class="step-item">
@@ -654,10 +1333,10 @@
               <span class="step-num">4</span>
               <div>
                 <strong>Cómo interpretar el acuerdo posterior a la fecha de subasta</strong><br />
-                • <strong style="color:#059669;">Sigue disponible / NO se vendió:</strong> dice <em>"NO ES POSIBLE REMATAR"</em>, <em>"NO SE ENCUENTRA DEBIDAMENTE PREPARADA"</em>, <em>"SE DIFIERE LA AUDIENCIA"</em> o <em>"SE DECLARA DESIERTA"</em>.<br />
-                • <strong style="color:#2563eb;">Nueva fecha próxima (o con rebaja):</strong> dice <em>"SE SEÑALAN LAS ... HORAS DEL DÍA ... PARA EL REMATE EN SEGUNDA / TERCERA ALMONEDA"</em> (ojo: suele publicarse aquí 2–4 semanas antes de aparecer en el Periódico Oficial).<br />
-                • <strong style="color:#dc2626;">Ya se vendió / adjudicó:</strong> dice <em>"SE APRUEBA EL REMATE"</em>, <em>"SE FINCA EL REMATE"</em> o <em>"SE ADJUDICA AL ACTOR / POSTOR"</em>.<br />
-                • <strong style="color:#d97706;">Detenida:</strong> dice <em>"SE SUSPENDE"</em>, <em>"CONVENIO"</em>, <em>"PAGO"</em> o <em>"AMPARO"</em>.
+                • <strong style="color:#86efac;">Sigue disponible / NO se vendió:</strong> dice <em>"NO ES POSIBLE REMATAR"</em>, <em>"NO SE ENCUENTRA DEBIDAMENTE PREPARADA"</em>, <em>"SE DIFIERE LA AUDIENCIA"</em> o <em>"SE DECLARA DESIERTA"</em>.<br />
+                • <strong style="color:#93c5fd;">Nueva fecha próxima (o con rebaja):</strong> dice <em>"SE SEÑALAN LAS ... HORAS DEL DÍA ... PARA EL REMATE EN SEGUNDA / TERCERA ALMONEDA"</em> (ojo: suele publicarse aquí 2–4 semanas antes de aparecer en el Periódico Oficial).<br />
+                • <strong style="color:#fca5a5;">Ya se vendió / adjudicó:</strong> dice <em>"SE APRUEBA EL REMATE"</em>, <em>"SE FINCA EL REMATE"</em> o <em>"SE ADJUDICA AL ACTOR / POSTOR"</em>.<br />
+                • <strong style="color:#fcd34d;">Detenida:</strong> dice <em>"SE SUSPENDE"</em>, <em>"CONVENIO"</em>, <em>"PAGO"</em> o <em>"AMPARO"</em>.
               </div>
             </li>
           </ol>
@@ -697,23 +1376,17 @@
 
   <script src="data.js"></script>
   <script>
+    // =========================================================================
+    // Remates Map + Synchronized Table Application
+    // =========================================================================
     const DATA = window.REMATES_DATA || [];
 
-    // Theme toggle
-    const btnTheme = document.getElementById('btnTheme');
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
-    }
-    function syncThemeBtn() {
-      btnTheme.textContent = document.documentElement.classList.contains('dark') ? '☀️ Claro' : '🌙 Oscuro';
-    }
-    syncThemeBtn();
-    btnTheme.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-      syncThemeBtn();
+    // Leaflet map (Dark OSM default via CSS filter + Standard OSM + Esri Satellite)
+    const darkTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      className: 'dark-osm-tiles',
+      attribution: '&copy; OpenStreetMap'
     });
-
-    // Leaflet map
     const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap'
@@ -722,8 +1395,8 @@
       maxZoom: 19,
       attribution: '&copy; Esri Satellite'
     });
-    const map = L.map('map', { center: [21.898, -102.290], zoom: 12, layers: [osm] });
-    L.control.layers({ 'Calles (OSM)': osm, 'Satélite': sat }).addTo(map);
+    const map = L.map('map', { center: [21.898, -102.290], zoom: 12, layers: [darkTiles] });
+    L.control.layers({ 'Oscuro (OSM)': darkTiles, 'Calles (OSM)': osm, 'Satélite': sat }).addTo(map);
     const markersLayer = L.layerGroup().addTo(map);
 
     let state = {
@@ -739,11 +1412,11 @@
     let markerById = {};
 
     const ACREEDOR_COLORS = {
-      banco: { cls: 'pin-banco', bg: 'var(--c-banco)', hex: '#2563eb' },
-      sofom: { cls: 'pin-sofom', bg: 'var(--c-sofom)', hex: '#7c3aed' },
-      particular: { cls: 'pin-particular', bg: 'var(--c-particular)', hex: '#d97706' },
-      familiar: { cls: 'pin-familiar', bg: 'var(--c-familiar)', hex: '#0d9488' },
-      laboral: { cls: 'pin-laboral', bg: 'var(--c-laboral)', hex: '#dc2626' }
+      banco: { cls: 'pin-banco', bg: 'var(--c-banco)', hex: '#3b82f6' },
+      sofom: { cls: 'pin-sofom', bg: 'var(--c-sofom)', hex: '#9477f5' },
+      particular: { cls: 'pin-particular', bg: 'var(--c-particular)', hex: '#f59e0b' },
+      familiar: { cls: 'pin-familiar', bg: 'var(--c-familiar)', hex: '#10b981' },
+      laboral: { cls: 'pin-laboral', bg: 'var(--c-laboral)', hex: '#f43f5e' }
     };
 
     function colorMeta(p) {
@@ -798,14 +1471,12 @@
     }
 
     function syncVisualStates() {
-      // Sync table rows
       document.querySelectorAll('#tableBody tr[data-id]').forEach(tr => {
         const id = Number(tr.dataset.id);
         tr.classList.toggle('selected', id === state.selectedId);
         tr.classList.toggle('row-hover', id === state.hoveredId && id !== state.selectedId);
       });
 
-      // Sync map pins + zIndexOffset so selected/hovered always float to top
       Object.entries(markerById).forEach(([idStr, marker]) => {
         const id = Number(idStr);
         const isSel = id === state.selectedId;
@@ -867,7 +1538,11 @@
           iconSize: [0, 0]
         });
         const m = L.marker([p.lat, p.lon], { icon }).addTo(markersLayer);
-        m.bindPopup(popupHtml(p), { maxWidth: 320 });
+        m.bindPopup(popupHtml(p), {
+          maxWidth: 320,
+          autoPanPaddingTopLeft: [16, 16],
+          autoPanPaddingBottomRight: [16, 16]
+        });
         m.on('click', () => selectItem(p.id, 'map'));
         m.on('mouseover', () => setHover(p.id));
         m.on('mouseout', () => { if (state.hoveredId === p.id) setHover(null); });
@@ -876,7 +1551,7 @@
 
       const tbody = document.getElementById('tableBody');
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted);">No se encontraron inmuebles con los filtros seleccionados.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-muted);">No se encontraron inmuebles con los filtros seleccionados.</td></tr>`;
       } else {
         tbody.innerHTML = list.map(p => {
           const cm = colorMeta(p);
@@ -911,7 +1586,7 @@
               <td>
                 <div class="links-col">
                   <a class="link-sm" href="periodicos/${p.pdf}#page=${p.first_pag}" target="_blank" rel="noopener" onclick="event.stopPropagation()">PDF (p. ${p.pag})</a>
-                  <a class="link-sm" style="color:var(--muted);font-weight:500" href="${p.poe_url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">POE oficial ↗</a>
+                  <a class="link-sm link-sm--muted" href="${p.poe_url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">POE oficial ↗</a>
                   ${prevLink}
                 </div>
               </td>
@@ -945,8 +1620,14 @@
     map.on('click', () => selectItem(null, 'clear'));
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        if (guideModal.classList.contains('open')) closeGuide();
-        else selectItem(null, 'clear');
+        if (guideModal.classList.contains('open')) {
+          e.preventDefault();
+          closeGuide();
+        } else if (window.__closeNavOverlay && window.__closeNavOverlay()) {
+          return;
+        } else {
+          selectItem(null, 'clear');
+        }
       }
     });
 
